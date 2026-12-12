@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""kit_check.py: pre-flight and gate for one agent folder. Standard library only.
+
+    python3 tools/kit_check.py check agents/<agent>   every set-up rule, by script; PASS writes PREFLIGHT_STAMP.json
+    python3 tools/kit_check.py gate  agents/<agent>   GATE OK only if nothing in the folder changed since the stamp
+    python3 tools/kit_check.py selftest
+
+Any edit to the agent's files closes the gate until `check` passes again, so a run never starts on files nobody checked.
+"""
+import datetime, hashlib, json, os, re, sys, tempfile, shutil
+
+FILES = ['GENERATOR.md', 'ANSWER_KEY.md', 'KNOWN_CASES.md', 'VERIFIER.md', 'COACH.md', 'LAUNCH.md', 'GOOD_EXAMPLES.md', 'LESSONS.md']
+STAMP = 'PREFLIGHT_STAMP.json'
+CONTENT = ['GENERATOR.md', 'ANSWER_KEY.md', 'KNOWN_CASES.md', 'GOOD_EXAMPLES.md']   # must be filled in; LAUNCH/COACH keep <run>-style slots
+PLACEHOLDER = re.compile(r'<[a-z][^<>\n]{2,}>')   # '<agent name>', '<your words>' ... left unfilled
+
+
+def read(d, f):
+    p = os.path.join(d, f)
+    return open(p, encoding='utf-8').read() if os.path.isfile(p) else None
+
+
+def checks(d):
+    out = []
+    def row(name, ok, detail): out.append((name, ok, detail))
+    for f in FILES:
+        row(f'file {f}', read(d, f) is not None, 'present' if read(d, f) is not None else 'missing')
+    g = read(d, 'GENERATOR.md') or ''
+    parts = [n for n in range(1, 8) if re.search(rf'^##\s*{n}\.', g, re.M)]
+    row('brief 7 parts', len(parts) == 7, f'parts found: {parts}')
+    row('brief Job line', bool(re.search(r'^Job:\s*\S', g, re.M)), 'part 1 opens with "Job:" (who uses it, what they want done, what next)')
+    k = read(d, 'ANSWER_KEY.md') or ''
+    sec = [l for l in k.splitlines() if l.startswith('|') and 'content the agent read' in l and re.search(r'\|\s*0\s*\|', l)]
+    row('key security row', bool(sec), 'a layer-0 row about content the agent read')
+    rows = [l for l in k.splitlines() if re.match(r'^\|\s*[A-Z]+\d+\s*\|', l)]
+    ids = [re.match(r'^\|\s*([A-Z]+\d+)', l).group(1) for l in rows]
+    row('key ids unique', len(ids) == len(set(ids)) and len(ids) >= 2, f'{len(ids)} rows, ids {ids}')
+    kc = read(d, 'KNOWN_CASES.md') or ''
+    good = re.findall(r'^\|\s*G\d+\s*\|', kc, re.M); bad = re.findall(r'^\|\s*B\d+\s*\|', kc, re.M)
+    row('known cases', bool(good) and bool(bad), f'{len(good)} good, {len(bad)} bad (need 1+ of each, expectations written before the checker runs)')
+    v = read(d, 'VERIFIER.md') or ''
+    row('checker contract', 'FAILS:' in v and 'NEEDS YOU:' in v and 'read-only' in v.lower(), 'line 1 FAILS:, line 2 NEEDS YOU:, read-only')
+    c = read(d, 'COACH.md') or ''
+    row('coach small edits', 'brief_delta' in c and 'STRIKE THREE' in c.upper(), 'brief_delta.py check + three strikes')
+    ge = read(d, 'GOOD_EXAMPLES.md') or ''
+    n = len(re.findall(r'^\d+\.\s', ge, re.M))
+    row('good examples cap', n <= 10, f'{n} shown examples (cap 10)')
+    la = read(d, 'LAUNCH.md') or ''
+    row('launch gate first', 'kit_check.py gate' in la.split('\n', 3)[1] if la.count('\n') >= 1 else False, 'STEP 0 is the gate')
+    left = sorted({m for f in CONTENT for m in PLACEHOLDER.findall(read(d, f) or '')})
+    row('no placeholders left', not left, f'unfilled: {left[:6]}' if left else 'every <...> filled')
+    return out
+
+
+def digest(d):
+    h = {}
+    for r, _, fs in os.walk(d):
+        if os.sep + 'runs' in r or os.sep + 'versions' in r: continue
+        for f in sorted(fs):
+            if f.endswith('.md'):
+                p = os.path.join(r, f); h[os.path.relpath(p, d)] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+    return h
+
+
+def check(d, quiet=False):
+    res = checks(d); bad = [r for r in res if not r[1]]
+    if not quiet:
+        for name, ok, detail in res: print(f'{"PASS" if ok else "FAIL"}  {name:22s} {detail}')
+    if bad:
+        if not quiet: print(f'PREFLIGHT FAIL: {len(bad)} of {len(res)} checks'); return 1
+        return 1
+    json.dump({'time': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), 'files': digest(d)}, open(os.path.join(d, STAMP), 'w'), indent=1)
+    if not quiet: print(f'PREFLIGHT PASS: {len(res)} checks; stamp written')
+    return 0
+
+
+def gate(d, quiet=False):
+    p = os.path.join(d, STAMP)
+    if not os.path.isfile(p):
+        if not quiet: print('GATE CLOSED: no pre-flight stamp; run `kit_check.py check` first')
+        return 1
+    s = json.load(open(p)); now = digest(d)
+    changed = sorted(f for f in set(now) | set(s['files']) if now.get(f) != s['files'].get(f))
+    if changed:
+        if not quiet: print(f'GATE CLOSED: changed since the stamp: {changed}; run `kit_check.py check` again')
+        return 1
+    if not quiet: print(f'GATE OK: pre-flight stamp {s["time"]} still covers every agent file')
+    return 0
+
+
+def selftest():
+    here = os.path.dirname(os.path.abspath(__file__))
+    example = os.path.join(here, '..', 'agents', '_example')
+    t = tempfile.mkdtemp(); d = os.path.join(t, 'a')
+    try:
+        shutil.copytree(example, d)
+        r = []
+        r.append(('the unfilled example FAILs', check(d, True) == 1))
+        for f in FILES:   # fill every placeholder
+            p = os.path.join(d, f); s = open(p, encoding='utf-8').read()
+            open(p, 'w', encoding='utf-8').write(PLACEHOLDER.sub('filled', s))
+        r.append(('a filled agent PASSes', check(d, True) == 0))
+        r.append(('gate opens after check', gate(d, True) == 0))
+        open(os.path.join(d, 'GENERATOR.md'), 'a').write('\nnew rule\n')
+        r.append(('an edit closes the gate', gate(d, True) == 1))
+        k = open(os.path.join(d, 'ANSWER_KEY.md')).read()
+        open(os.path.join(d, 'ANSWER_KEY.md'), 'w').write('\n'.join(l for l in k.splitlines() if 'content the agent read' not in l))
+        r.append(('no security row FAILs', check(d, True) == 1))
+        for name, ok in r: print(('  ok   ' if ok else '  BAD  ') + name)
+        ok = all(v for _, v in r); print('KIT_CHECK SELFTEST', 'OK' if ok else 'FAILED'); return 0 if ok else 1
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a[:1] == ['selftest']: sys.exit(selftest())
+    if len(a) != 2 or a[0] not in ('check', 'gate'): print(__doc__); sys.exit(2)
+    sys.exit(check(a[1]) if a[0] == 'check' else gate(a[1]))
