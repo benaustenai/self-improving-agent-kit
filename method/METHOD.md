@@ -63,7 +63,7 @@ The doer never reads KNOWN_CASES, VERIFIER or COACH.
 - A correction you make goes in as a row the same day. A correction you have to make twice means a row is missing.
 
 ## The checker (VERIFIER.md)
-- Fresh every run. It gets VERIFIER.md, ANSWER_KEY.md and the output, nothing else.
+- Fresh every run. It gets VERIFIER.md, ANSWER_KEY.md, the output and the doer's material (to check nothing was invented), nothing else.
 - Read-only. It writes one file, `VERDICT.md`. Line 1 `FAILS: <row ids>` or `FAILS: none`; line 2 `NEEDS YOU: none` or the items.
 - Per row: PASS / FAIL / N/A / CAN'T TELL, with where in the output and why. Never a guess.
 - Script checks run first; a script FAIL is a FAIL.

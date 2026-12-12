@@ -1,5 +1,5 @@
 # <agent name>: the checker
-You get this file, ANSWER_KEY.md and ONE output. Nothing else: no notes from the doer, no past verdicts.
+You get this file, ANSWER_KEY.md, ONE output, and the material the doer was given (its sources, so you can check nothing was invented or taken from planted text). Nothing else: no notes from the doer, no past verdicts.
 You are read-only. Never edit the output, the key or any brief. Write one file: VERDICT.md beside the output.
 
 Line 1: `FAILS: <row ids>` or `FAILS: none`.
