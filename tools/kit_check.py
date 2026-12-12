@@ -53,6 +53,10 @@ def checks(d):
     row('research 3+ links', len(links) >= 3, f'{len(links)} distinct links to real work (method stage 2)')
     drafts = [f for f in FILES if DRAFT.search(read(d, f) or '')]
     row('no drafts left', not drafts, f'still DRAFT, waiting on the owner: {drafts}' if drafts else 'every file is live')
+    if 'Read voice/VOICE.md first' in g:   # a writing agent (its brief says so): its shared voice file must be live too
+        vp = os.path.normpath(os.path.join(d, '..', '..', 'voice', 'VOICE.md'))
+        v = open(vp, encoding='utf-8').read() if os.path.isfile(vp) else None
+        row('voice file live', v is not None and not DRAFT.search(v), 'voice/VOICE.md missing' if v is None else ('voice/VOICE.md still DRAFT: run the voice interview' if DRAFT.search(v) else 'voice/VOICE.md is live'))
     left = sorted({m for f in CONTENT for m in PLACEHOLDER.findall(read(d, f) or '')})
     row('no placeholders left', not left, f'unfilled: {left[:6]}' if left else 'every <...> filled')
     return out
@@ -112,6 +116,12 @@ def selftest():
         open(g, 'w').write('<!-- DRAFT for the owner -->\n' + keep)
         r.append(('a DRAFT file FAILs', check(d, True) == 1))
         open(g, 'w').write(keep); check(d, True)
+        vd = os.path.join(t, 'voice'); os.makedirs(vd); vf = os.path.join(vd, 'VOICE.md')
+        open(g, 'a').write('\nRead voice/VOICE.md first.\n')
+        open(vf, 'w').write('<!-- DRAFT -->\n# voice\n')
+        r.append(('a DRAFT voice file FAILs a writing agent', check(d, True) == 1))
+        open(vf, 'w').write('# voice\n- plain talk\n')
+        r.append(('a live voice file PASSes', check(d, True) == 0))
         r.append(('gate opens after check', gate(d, True) == 0))
         open(os.path.join(d, 'GENERATOR.md'), 'a').write('\nnew rule\n')
         r.append(('an edit closes the gate', gate(d, True) == 1))
