@@ -101,7 +101,7 @@ def gate(d, quiet=False):
 def selftest():
     here = os.path.dirname(os.path.abspath(__file__))
     example = os.path.join(here, '..', 'agents', '_example')
-    t = tempfile.mkdtemp(); d = os.path.join(t, 'a')
+    t = tempfile.mkdtemp(); d = os.path.join(t, 'agents', 'a')   # same layout as a real repo: voice/ sits two levels up
     try:
         shutil.copytree(example, d)
         r = []
