@@ -9,9 +9,10 @@ Any edit to the agent's files closes the gate until `check` passes again, so a r
 """
 import datetime, hashlib, json, os, re, sys, tempfile, shutil
 
-FILES = ['GENERATOR.md', 'ANSWER_KEY.md', 'KNOWN_CASES.md', 'VERIFIER.md', 'COACH.md', 'LAUNCH.md', 'GOOD_EXAMPLES.md', 'LESSONS.md']
+FILES = ['GENERATOR.md', 'ANSWER_KEY.md', 'KNOWN_CASES.md', 'VERIFIER.md', 'COACH.md', 'LAUNCH.md', 'GOOD_EXAMPLES.md', 'LESSONS.md', 'RESEARCH.md', 'CHANGES.md']
 STAMP = 'PREFLIGHT_STAMP.json'
-CONTENT = ['GENERATOR.md', 'ANSWER_KEY.md', 'KNOWN_CASES.md', 'GOOD_EXAMPLES.md']   # must be filled in; LAUNCH/COACH keep <run>-style slots
+CONTENT = ['GENERATOR.md', 'ANSWER_KEY.md', 'KNOWN_CASES.md', 'GOOD_EXAMPLES.md', 'RESEARCH.md']
+DRAFT = re.compile(r'^\s*(<!--\s*)?DRAFT\b', re.M)   # a file waiting on the owner's yes   # must be filled in; LAUNCH/COACH keep <run>-style slots
 PLACEHOLDER = re.compile(r'<[a-z][^<>\n]{2,}>')   # '<agent name>', '<your words>' ... left unfilled
 
 
@@ -47,6 +48,11 @@ def checks(d):
     row('good examples cap', n <= 10, f'{n} shown examples (cap 10)')
     la = read(d, 'LAUNCH.md') or ''
     row('launch gate first', 'kit_check.py gate' in la.split('\n', 3)[1] if la.count('\n') >= 1 else False, 'STEP 0 is the gate')
+    r = read(d, 'RESEARCH.md') or ''
+    links = set(re.findall(r'https?://[^\s)>\]]+', r))
+    row('research 3+ links', len(links) >= 3, f'{len(links)} distinct links to real work (method stage 2)')
+    drafts = [f for f in FILES if DRAFT.search(read(d, f) or '')]
+    row('no drafts left', not drafts, f'still DRAFT, waiting on the owner: {drafts}' if drafts else 'every file is live')
     left = sorted({m for f in CONTENT for m in PLACEHOLDER.findall(read(d, f) or '')})
     row('no placeholders left', not left, f'unfilled: {left[:6]}' if left else 'every <...> filled')
     return out
@@ -99,7 +105,13 @@ def selftest():
         for f in FILES:   # fill every placeholder
             p = os.path.join(d, f); s = open(p, encoding='utf-8').read()
             open(p, 'w', encoding='utf-8').write(PLACEHOLDER.sub('filled', s))
+        r.append(('research without links FAILs', check(d, True) == 1))
+        open(os.path.join(d, 'RESEARCH.md'), 'a').write(''.join(f'\n{i}. https://example.com/work{i}' for i in range(3)))
         r.append(('a filled agent PASSes', check(d, True) == 0))
+        g = os.path.join(d, 'GENERATOR.md'); keep = open(g).read()
+        open(g, 'w').write('<!-- DRAFT for the owner -->\n' + keep)
+        r.append(('a DRAFT file FAILs', check(d, True) == 1))
+        open(g, 'w').write(keep); check(d, True)
         r.append(('gate opens after check', gate(d, True) == 0))
         open(os.path.join(d, 'GENERATOR.md'), 'a').write('\nnew rule\n')
         r.append(('an edit closes the gate', gate(d, True) == 1))

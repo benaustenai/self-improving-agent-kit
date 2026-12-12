@@ -16,6 +16,7 @@ WHERE_WE_LEFT_OFF.md    the handover, so every session starts where the last one
 READY_QUEUE.md          approved jobs in doing order
 answers/                everything you've said, word for word, so nothing gets asked twice
 method/METHOD.md        the method: words, set-up stages, the 7-part brief, the answer key, checker, coach
+voice/VOICE.md          how you talk, for any agent that writes in your name
 agents/_example/        one agent, every file, ready to fill in
 tools/kit_check.py      pre-flight and gate: an agent won't run on files nobody checked
 tools/brief_delta.py    makes the coach change the brief by small edits, never a rewrite
@@ -26,9 +27,9 @@ tools/brief_delta.py    makes the coach change the brief by small edits, never a
 1. **Get it into Claude.** Clone or download this repo, open the folder in Claude Code (or a Claude project with file access), and fill in the top of `CLAUDE.md`: what your project is and who it's for.
 2. **Start a session.** Type `/start`. Claude reads the handover and the queue and tells you where things stand.
 3. **Pick one job that repeats** and has one kind of output: a weekly report, a first draft of a post, a reply to a type of email. Narrow beats clever.
-4. **Build the agent.** Type `/agent` and say "build an agent that <does the job>". Claude copies `agents/_example/`, researches people who do the job well, and interviews you twice: once for the brief (7 parts, with a suggested answer for each), and once for the answer key (what a good output gets right, one checkable row at a time). Talk your answers rather than type them; you'll say far more.
-5. **Give it a good and a bad example.** At least one output you'd be happy with and one you wouldn't, with what each should pass and fail. Claude proves the checker catches the bad one before it trusts it.
-6. **Pre-flight.** `python3 tools/kit_check.py check agents/<name>` until it says PASS.
+4. **Build the agent.** Type `/agent` and say "build an agent that <does the job>". Claude copies `agents/_example/` and starts with a plain conversation, no tools, about your job and what the agent is for. If the agent writes in your name, it then interviews you for about 15 minutes on how you talk and saves that to `voice/VOICE.md` (once, shared by every writing agent). **Heads-up:** after that it reads about three websites by people who do the job well; Claude may ask your permission for each, so it tells you first and asks for them all in one go. Then it interviews you twice more: once for the brief (7 parts, with a suggested answer for each), and once for the answer key (what a good output gets right, one checkable row at a time). Talk your answers rather than type them; you'll say far more.
+5. **Give it a good and a bad example.** At least one output you'd be happy with and one you wouldn't, with what each should pass and fail. Claude proves the checker catches the bad one before it trusts it. Brand-new job with nothing good yet? Claude plants the bad ones, and your approved trial run becomes the good one.
+6. **Pre-flight.** `python3 tools/kit_check.py check agents/<name>` until it says PASS. Anything still marked DRAFT fails: that's a file waiting on your yes.
 7. **Run it.** Ask Claude to run it. You get the output, the checker's FAILS line, and, if anything failed, the coach's suggested change. Say yes or no.
 8. **Correct it out loud.** Every time you fix something it got wrong, say so. It goes into the agent's lessons and, the second time, into the answer key. That's the loop.
 9. **Close the session** with `/close`, so the next one starts for free.

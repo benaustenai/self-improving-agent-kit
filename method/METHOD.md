@@ -27,21 +27,26 @@ One agent does one narrow job. A separate checker marks every output against a w
 - **Coach** (`COACH.md`): a separate agent that suggests changes to the brief from the checker's marks and your corrections.
 - **Lessons file** (`LESSONS.md`): the agent's own notes for its next run. Notes, never rules.
 - **Launch** (`LAUNCH.md`): the exact steps of one run, in order.
+- **Research** (`RESEARCH.md`): about three people doing the job really well, their actual work, and what we can check from it.
+- **Voice file** (`voice/VOICE.md`): how you talk, shared by every agent that writes in your name.
+- **Material** (`material/`): what the doer works from on each run.
+- **Changes** (`CHANGES.md`): one line per change to the agent.
 
 ## Setting up an agent (each stage has a pass rule; do them in order)
-1. **Worth an agent?** It repeats and has one kind of output. Name the final thing it becomes (a posted video, a sent email, a live page), who uses it, and what you want them to do next. *Pass: you agree.*
-2. **Research first.** Find the people doing this job really well and look at their actual work, not articles about it. Note what they do that you can check. *Pass: at least 3 real examples, saved with links.*
-3. **Brief interview.** Walk the 7 parts with a suggested answer for every part. *Pass: you OK GENERATOR.md.*
-4. **Answer-key interview, separately.** Rows one by one, each with its evidence. *Pass: you OK ANSWER_KEY.md.*
-5. **Write the rest:** KNOWN_CASES (at least one good and one bad, with expected passes and fails written BEFORE the checker runs), VERIFIER, COACH, LAUNCH, GOOD_EXAMPLES, LESSONS.
-6. **Prove the checker blind.** One fresh checker per known case. It must catch every bad you planted. Spot-check its marks yourself. *Pass: every must-FAIL caught.*
-7. **Pre-flight.** `python3 tools/kit_check.py check agents/<agent>` until PASS (it writes a stamp). `gate` must then say GATE OK.
-8. **Trial run, marked as a trial.** The output must exist on disk; the checker marks it; any FAIL goes to the coach. Only then is the agent set up.
+1. **Talk first, no tools.** A plain conversation about your job and what this agent is for: does it repeat, does it have one kind of output, what final thing does it become (a posted video, a sent email, a live page), who uses it, and what you want them to do next. No web, no files, no permission prompts. *Pass: you agree.*
+2. **Voice interview (any agent that writes in your name), still no tools.** About 15 minutes, talked not typed: how you talk, words you use and never use, two or three things you've written or said that sound like you. Goes into `voice/VOICE.md`, shared by every writing agent; skip if it's already there. *Pass: you OK VOICE.md.*
+3. **Research, announced first.** Say you're about to read a few websites and ask for all of them in one go (each may show you a permission prompt). Find the people doing this job really well and look at their actual work, not articles about it: about three examples, no more. Note what they do that you can check, in `RESEARCH.md`. If the work can't be read (video pages rarely show scripts), say so and ask once; don't keep trying. *Pass: at least 3 real examples in RESEARCH.md, with links.*
+4. **Brief interview.** Walk the 7 parts with a suggested answer for every part. Name the material: what the doer works from and where it lives (`material/`). *Pass: you OK GENERATOR.md.*
+5. **Answer-key interview, separately.** Rows one by one, each with its evidence. *Pass: you OK ANSWER_KEY.md.*
+6. **Write the rest:** KNOWN_CASES (at least one good and one bad, with expected passes and fails written BEFORE the checker runs), VERIFIER, COACH, LAUNCH, GOOD_EXAMPLES, LESSONS, CHANGES. A brand-new job with no good output yet: plant the bad cases now, and the trial run becomes G1 once you approve it (pre-flight passes with G1 marked `pending trial`; its proof is owed after the trial).
+7. **Prove the checker blind.** One fresh checker per known case. It must catch every bad you planted. Spot-check its marks yourself. *Pass: every must-FAIL caught.*
+8. **Pre-flight.** `python3 tools/kit_check.py check agents/<agent>` until PASS (it writes a stamp). `gate` must then say GATE OK. Files still marked `DRAFT` fail: a draft is waiting on you, not live.
+9. **Trial run, marked as a trial.** The output must exist on disk; the checker marks it; any FAIL goes to the coach. Only then is the agent set up.
 
 ## The brief: 7 parts (GENERATOR.md)
 1. **What and why.** Opens with a `Job:` line: who ends up using what the agent makes, what they're trying to get done, and what you want to happen next. A goal or a checklist is not a job.
-2. **The quality bar, in vivid words.** What excellent looks like, in your own words where you have them. Points at ANSWER_KEY.md: every row is part of the bar.
-3. **Tools, and go find more.** What it can use, and permission to find a better tool and say so. Mechanical steps (fetching, counting, checking links) are scripts, not AI: scripts gather, AI judges.
+2. **The quality bar, in vivid words.** What excellent looks like, in your own words where you have them. Points at ANSWER_KEY.md: every row is part of the bar, and at `voice/VOICE.md` if it writes in your name.
+3. **Material and tools, and go find more.** What it works from (in `material/`), what it can use, and permission to find a better tool and say so. Mechanical steps (fetching, counting, checking links) are scripts, not AI: scripts gather, AI judges.
 4. **Creative freedom.** What it may decide, and the few things it may never do.
 5. **Check it works.** The mechanical checks it runs before handing over. Its own scores never count.
 6. **Delivery.** Exactly what file it writes and where, first line `NEEDS YOU: none` or `NEEDS YOU: <items>`.
@@ -75,7 +80,7 @@ The doer never reads KNOWN_CASES, VERIFIER or COACH.
 
 ## Every run
 1. Gate: `python3 tools/kit_check.py gate agents/<agent>`. No GATE OK, no run.
-2. The doer, fresh, reads LESSONS → GENERATOR → GOOD_EXAMPLES → ANSWER_KEY, writes its output.
+2. The doer, fresh, reads LESSONS → GENERATOR → VOICE (if it writes in your name) → GOOD_EXAMPLES → ANSWER_KEY, writes its output.
 3. The checker, fresh, writes VERDICT.md. You spot-check two marks.
 4. Any FAIL → the coach.
 5. Log tokens and minutes from the run; the doer adds one line to LESSONS.
