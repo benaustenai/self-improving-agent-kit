@@ -1,7 +1,25 @@
 # One self-improving agent: a starter kit for Claude
 
-An agent that gets better every time it gets something wrong. Not by retraining a model, but with a loop you can run in Claude today:
+An agent that gets better every time it gets something wrong. Clone or download this repo, open the folder in Claude (Claude Code, or a Claude project with file access), type `/start`, and it asks you for three things.
 
+## Start here: three things
+1. **Tell it your job and the one task you want done.** One job that repeats and has one kind of output: a weekly report, a first draft of a post, a reply to a type of email. Talk it rather than type it; you'll say far more.
+2. **Give it one good example and one bad one.** Something you'd be happy with, something you wouldn't, and a line on why. No good one yet? Say so: its first run becomes your good one once you like it.
+3. **Run it once and say what's wrong.** Every fix you say out loud becomes a check, so it doesn't make that mistake again.
+
+That's all you have to do to start. Everything else, Claude asks for later, one step at a time, only when it's needed, and tells you why in a line:
+
+| it asks for | when | why |
+|---|---|---|
+| a 15-minute chat about how you talk | before the first run, only if the agent writes as you | so it sounds like you, not like AI |
+| a pick from a short list of people worth studying (or your own) | before it writes the brief | it learns from people doing the job well, not from guesses; it'll ask once to read those few web pages |
+| an OK on its brief | before the first run | so it does the job you meant |
+| an OK on its answer key, one row at a time | before the first run | that list is what every output gets marked against |
+| a yes or no on a suggested fix | after any run that missed | you stay in charge of what it learns |
+
+Pre-flight checks run by themselves; you only hear about them if one blocks a run. `/close` at the end of a session writes the handover, so the next one starts where you stopped.
+
+## How the loop works
 1. **A doer** with a tight brief does one narrow job.
 2. **A checker**, fresh and read-only, marks the output against a written list of what good looks like.
 3. **A coach** turns every miss into a small, reviewable change to the brief.
@@ -16,24 +34,13 @@ WHERE_WE_LEFT_OFF.md    the handover, so every session starts where the last one
 READY_QUEUE.md          approved jobs in doing order
 answers/                everything you've said, word for word, so nothing gets asked twice
 method/METHOD.md        the method: words, set-up stages, the 7-part brief, the answer key, checker, coach
-method/RECOMMENDED.md   people worth studying, by job, offered at the research step
+method/RECOMMENDED.md   people worth studying, by job, offered when it's time to research
 voice/VOICE.md          how you talk, for any agent that writes in your name
 agents/_example/        one agent, every file, ready to fill in
 tools/kit_check.py      pre-flight and gate: an agent won't run on files nobody checked
 tools/brief_delta.py    makes the coach change the brief by small edits, never a rewrite
 .claude/skills/         /start, /close and /agent
 ```
-
-## Quickstart (about an hour for your first agent)
-1. **Get it into Claude.** Clone or download this repo, open the folder in Claude Code (or a Claude project with file access), and fill in the top of `CLAUDE.md`: what your project is and who it's for.
-2. **Start a session.** Type `/start`. Claude reads the handover and the queue and tells you where things stand.
-3. **Pick one job that repeats** and has one kind of output: a weekly report, a first draft of a post, a reply to a type of email. Narrow beats clever.
-4. **Build the agent.** Type `/agent` and say "build an agent that <does the job>". Claude copies `agents/_example/` and starts with a plain conversation, no tools, about your job and what the agent is for. If the agent writes in your name, it then interviews you for about 15 minutes on how you talk and saves that to `voice/VOICE.md` (once, shared by every writing agent). Then it shows you a short list of people we'd recommend studying for this kind of agent, grouped by job (writing, video, checking AI work); pick from it or say "I'll choose my own". **Heads-up:** it then reads only what you picked, about three sites; Claude may ask your permission for each, so it tells you first and asks for them all in one go. Then it interviews you twice more: once for the brief (7 parts, with a suggested answer for each), and once for the answer key (what a good output gets right, one checkable row at a time). Talk your answers rather than type them; you'll say far more.
-5. **Give it a good and a bad example.** At least one output you'd be happy with and one you wouldn't, with what each should pass and fail. Claude proves the checker catches the bad one before it trusts it. Brand-new job with nothing good yet? Claude plants the bad ones, and your approved trial run becomes the good one.
-6. **Pre-flight.** `python3 tools/kit_check.py check agents/<name>` until it says PASS. Anything still marked DRAFT fails: that's a file waiting on your yes.
-7. **Run it.** Ask Claude to run it. You get the output, the checker's FAILS line, and, if anything failed, the coach's suggested change. Say yes or no.
-8. **Correct it out loud.** Every time you fix something it got wrong, say so. It goes into the agent's lessons and, the second time, into the answer key. That's the loop.
-9. **Close the session** with `/close`, so the next one starts for free.
 
 ## The rules that make it work
 - **One agent, one kind of output.** The moment it does two jobs, the checker can't tell what good looks like.

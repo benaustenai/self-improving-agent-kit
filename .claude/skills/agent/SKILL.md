@@ -5,8 +5,15 @@ description: Build, run or change an agent on the self-improving method (doer, a
 # Build, run or change an agent
 `method/METHOD.md` is the source of truth; read the section you need.
 
-## Build (method "Setting up an agent", stages 1-9, in order)
-Copy `agents/_example/` to `agents/<name>/`. Open with a no-tools conversation about the owner's job and what the agent is for; never open with a permission prompt. If the agent writes in the owner's name and `voice/VOICE.md` is empty, run the 15-minute voice interview, still no tools. Then show `method/RECOMMENDED.md` (people we'd recommend studying, grouped by job); the owner picks or says "I'll choose my own". Announce the research, ask for only the picked sites in one go, and read real work by people doing the job well (if it can't be read, ask once, don't loop). Then run the brief interview and the answer-key interview separately (a suggested answer for every part, questions as one numbered list). Fill every file; `python3 tools/kit_check.py check agents/<name>` until PASS. Prove the checker blind on the known cases (one fresh subagent per case, expectations written first). Then one trial run, marked as a trial. Mark drafts waiting on the owner with `DRAFT` on line 1; pre-flight fails until the owner's yes replaces it.
+## Build (method "Setting up an agent", in order)
+The owner has given three things (job and task, one good and one bad example, a promise to run it once). Ask for nothing else up front. Do the stages in order and ask for each owner step only when you reach it, one at a time, with a one-line reason ("so it sounds like you", "so it learns from people doing this well"):
+- Copy `agents/_example/` to `agents/<name>/`; save their examples as known cases (a missing good one becomes `pending trial`).
+- Writes in the owner's name and `voice/VOICE.md` is empty: the 15-minute voice chat, no tools.
+- Research: show `method/RECOMMENDED.md` for this kind of job; they pick or choose their own; ask once for just those few web pages; read only those (if the work can't be read, ask once, don't loop).
+- Brief: walk the 7 parts with a suggested answer for each; their OK.
+- Answer key, separately, row by row with evidence; their OK.
+- Your own steps, no asking: fill the rest, prove the checker blind on the known cases (one fresh subagent per case, expectations written first), `python3 tools/kit_check.py check agents/<name>` until PASS. Tell them only if something blocks.
+- Then their run: one trial run, marked as a trial; they say what's wrong; that goes into LESSONS and, the second time, the answer key. Drafts waiting on them start with `DRAFT` on line 1; pre-flight fails until their yes replaces it.
 
 ## Run
 Follow `agents/<name>/LAUNCH.md` exactly: gate, doer, checker (fresh, read-only), coach on any FAIL, cost, owner. Check the output file exists on disk. Spot-check two of the checker's marks.
