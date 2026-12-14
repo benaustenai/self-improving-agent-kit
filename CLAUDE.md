@@ -10,6 +10,7 @@ Every Claude session on this project reads this file before doing anything. Keep
 | session start | `WHERE_WE_LEFT_OFF.md` lines 1-20, then `READY_QUEUE.md` |
 | building, running or changing any agent | `method/METHOD.md`, then the agent's folder in `agents/` |
 | before asking the owner anything | `answers/` (has it been answered already?) |
+| before any agent first writes in the owner's name | `/voice` (the voice grill) fills `voice/VOICE.md`; a humanizer alone won't make it sound like them |
 
 ## Rules
 1. Every agent follows `method/METHOD.md`. No special one-off agents.

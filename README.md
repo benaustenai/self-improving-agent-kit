@@ -11,7 +11,7 @@ That's all you have to do to start. Everything else, Claude asks for later, one 
 
 | it asks for | when | why |
 |---|---|---|
-| a 15-minute chat about how you talk | before the first run, only if the agent writes as you | so it sounds like you, not like AI |
+| a 15-minute voice grill (`/voice`) on how you talk | before the first run, only if the agent writes as you | a humanizer takes the AI out; only your voice file puts you in |
 | a pick from a short list of people worth studying (or your own) | before it writes the brief | it learns from people doing the job well, not from guesses; it'll ask once to read those few web pages |
 | an OK on its brief | before the first run | so it does the job you meant |
 | an OK on its answer key, one row at a time | before the first run | that list is what every output gets marked against |
@@ -35,7 +35,8 @@ READY_QUEUE.md          approved jobs in doing order
 answers/                everything you've said, word for word, so nothing gets asked twice
 method/METHOD.md        the method: words, set-up stages, the 7-part brief, the answer key, checker, coach
 method/RECOMMENDED.md   people worth studying, by job, offered when it's time to research
-voice/VOICE.md          how you talk, for any agent that writes in your name
+voice/VOICE.md          how you talk, for any agent that writes in your name (built by the /voice grill)
+voice/STARTER_NEVER.md  an optional starter never-say list of generic AI tells
 agents/_example/        one agent, every file, ready to fill in
 tools/kit_check.py      pre-flight and gate: an agent won't run on files nobody checked
 tools/brief_delta.py    makes the coach change the brief by small edits, never a rewrite

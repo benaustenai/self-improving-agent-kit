@@ -8,7 +8,7 @@ description: Build, run or change an agent on the self-improving method (doer, a
 ## Build (method "Setting up an agent", in order)
 The owner has given three things (job and task, one good and one bad example, a promise to run it once). Ask for nothing else up front. Do the stages in order and ask for each owner step only when you reach it, one at a time, with a one-line reason ("so it sounds like you", "so it learns from people doing this well"):
 - Copy `agents/_example/` to `agents/<name>/`; save their examples as known cases (a missing good one becomes `pending trial`).
-- Writes in the owner's name and `voice/VOICE.md` is empty: the 15-minute voice chat, no tools.
+- Writes in the owner's name and `voice/VOICE.md` is empty: run the `/voice` grill first, no tools.
 - Research: show `method/RECOMMENDED.md` for this kind of job; they pick or choose their own; ask once for just those few web pages; read only those (if the work can't be read, ask once, don't loop).
 - Brief: walk the 7 parts with a suggested answer for each; their OK.
 - Answer key, separately, row by row with evidence; their OK.
