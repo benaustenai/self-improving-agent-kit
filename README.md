@@ -7,9 +7,9 @@ An agent that gets better every time it gets something wrong. You don't need to 
 - **Claude in a web browser**: this won't work there, because your agent has to save files on your computer between chats. [Download the Claude desktop app](https://claude.ai/download), then come back here.
 
 ## First time: four steps
-1. **Make one Claude folder.** Just one, for everything: this kit, every agent you build and everything they make. You don't need a new folder per agent; new agents go inside this one. Put it somewhere backed up, like Google Drive, iCloud or OneDrive, and set it to keep files on this computer (not "online only"), or Claude can't see them. Not your Downloads folder.
-2. **Put the kit in it.** On this page, click the green **Code** button, then **Download ZIP**. Unzip it and move everything inside into your Claude folder. (Or `git clone` it there if you know git.)
-3. **Open it in Claude.** Start a new chat in the Claude desktop app and add your Claude folder to it, or open the folder in Claude Code.
+1. **Pick where your one Claude folder will live.** Just one, for everything: this kit, every agent you build and everything they make. You don't need a new folder per agent; new agents go inside this one. Put it somewhere backed up, like Google Drive, iCloud or OneDrive, and set it to keep files on this computer (not "online only"), or Claude can't see them. Not your Downloads folder.
+2. **Put the kit in it.** On this page, click the green **Code** button, then **Download ZIP**. Unzip it: you get a folder called `self-improving-agent-kit-main`. Rename that folder `Claude` and move the whole folder to where you want it (it has hidden files inside, so move the folder, not the files in it). That folder is now your Claude folder. (Or `git clone` it there if you know git.)
+3. **Open it in Claude.** Start a new chat in the Claude desktop app and add your Claude folder to it, or open the folder in Claude Code. To check it worked, ask "what files can you see?": it should list `README.md`, `START_HERE.md` and the rest. If it says it can't see any files, the folder isn't attached yet.
 4. **Type:** `Read START_HERE.md and follow it.`
 
 Claude will ask to read and write files in that folder. That's expected; say yes. If anything asks to touch something outside your folder, say no and ask why.
@@ -27,7 +27,7 @@ That's all you have to do to start. Everything else, Claude asks for later, one 
 
 | it asks for | when | why |
 |---|---|---|
-| a 15-minute voice grill (`/voice`) on how you talk | before the first run, only if the agent writes as you | a humanizer takes the AI out; only your voice file puts you in |
+| a 15-minute voice grill (`/voice`) on how you talk | before the first run, only if the agent writes as you | tools that strip out AI-sounding phrases can't make it sound like you; only your voice file does |
 | a pick from a short list of people worth studying (or your own) | before it writes the brief | it learns from people doing the job well, not from guesses; it'll ask once to read those few web pages |
 | an OK on its brief | before the first run | so it does the job you meant |
 | an OK on its answer key, one row at a time | before the first run | that list is what every output gets marked against |
@@ -53,6 +53,7 @@ This kit is the set-up from a working system that runs a real business's content
 START_HERE.md           the first-time walkthrough (point Claude at it once)
 CLAUDE.md               your project's rules (short; Claude reads it every session)
 WHERE_WE_LEFT_OFF.md    the handover, so every session starts where the last one stopped
+WHERE_WE_LEFT_OFF_ARCHIVE.md  older handover records (made by the close when the handover gets long)
 READY_QUEUE.md          approved jobs in doing order
 answers/                everything you've said, word for word, so nothing gets asked twice
 method/METHOD.md        the method: words, set-up stages, the 7-part brief, the answer key, checker, coach
@@ -62,7 +63,7 @@ voice/STARTER_NEVER.md  an optional starter never-say list of generic AI tells
 agents/_example/        one agent, every file, ready to fill in
 tools/kit_check.py      pre-flight and gate: an agent won't run on files nobody checked
 tools/brief_delta.py    makes the coach change the brief by small edits, never a rewrite
-.claude/skills/         /start, /close and /agent
+.claude/skills/         /start, /close, /agent and /voice
 ```
 
 ## The rules that make it work

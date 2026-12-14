@@ -50,7 +50,7 @@ def checks(d):
     row('launch gate first', 'kit_check.py gate' in la.split('\n', 3)[1] if la.count('\n') >= 1 else False, 'STEP 0 is the gate')
     r = read(d, 'RESEARCH.md') or ''
     links = set(re.findall(r'https?://[^\s)>\]]+', r))
-    row('research 3+ links', len(links) >= 3, f'{len(links)} distinct links to real work (method stage 2)')
+    row('research 3+ links', len(links) >= 3, f'{len(links)} distinct links to real work (method stage 3)')
     drafts = [f for f in FILES if DRAFT.search(read(d, f) or '')]
     row('no drafts left', not drafts, f'still DRAFT, waiting on the owner: {drafts}' if drafts else 'every file is live')
     if 'Read voice/VOICE.md first' in g:   # a writing agent (its brief says so): its shared voice file must be live too
