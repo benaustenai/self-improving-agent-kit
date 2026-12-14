@@ -1,6 +1,20 @@
 # One self-improving agent: a starter kit for Claude
 
-An agent that gets better every time it gets something wrong. Clone or download this repo, open the folder in Claude (Claude Code, or a Claude project with file access), type `/start`, and it asks you for three things.
+An agent that gets better every time it gets something wrong. You don't need to be technical, and you don't need to know what CLAUDE.md or skills are: it walks you through it.
+
+## First: where are you using Claude?
+- **The Claude desktop app** (recommended) or **Claude Code**: carry on below.
+- **Claude in a web browser**: this won't work there, because your agent has to save files on your computer between chats. [Download the Claude desktop app](https://claude.ai/download), then come back here.
+
+## First time: four steps
+1. **Make one Claude folder.** Just one, for everything: this kit, every agent you build and everything they make. You don't need a new folder per agent; new agents go inside this one. Put it somewhere backed up, like Google Drive, iCloud or OneDrive, and set it to keep files on this computer (not "online only"), or Claude can't see them. Not your Downloads folder.
+2. **Put the kit in it.** On this page, click the green **Code** button, then **Download ZIP**. Unzip it and move everything inside into your Claude folder. (Or `git clone` it there if you know git.)
+3. **Open it in Claude.** Start a new chat in the Claude desktop app and add your Claude folder to it, or open the folder in Claude Code.
+4. **Type:** `Read START_HERE.md and follow it.`
+
+Claude will ask to read and write files in that folder. That's expected; say yes. If anything asks to touch something outside your folder, say no and ask why.
+
+It then checks the folder, asks if you've done this before (and explains how it all works if not), sets up your start and close, and asks you for three things.
 
 **Early version.** It works, and it runs real agents for the author every day, but you may be one of the first people to set it up from scratch. If you get stuck, say where in this repo's Discussions tab; that's how it gets better.
 
@@ -19,11 +33,16 @@ That's all you have to do to start. Everything else, Claude asks for later, one 
 | an OK on its answer key, one row at a time | before the first run | that list is what every output gets marked against |
 | a yes or no on a suggested fix | after any run that missed | you stay in charge of what it learns |
 
-Pre-flight checks run by themselves; you only hear about them if one blocks a run. `/close` at the end of a session writes the handover, so the next one starts where you stopped.
+Pre-flight checks run by themselves; you only hear about them if one blocks a run.
+
+## Every time after that
+Open a new chat with your Claude folder and type `/start` (or, if that command isn't there, `Read CLAUDE.md and do the start`). Do one job. Then `/close` (or `Do the close`), which writes the handover so the next chat starts where you stopped. Claude doesn't remember one chat in the next; the folder does. Short chats drift less than long ones.
+
+Expect the first two or three runs to miss obvious things. That's the point: every miss you point out becomes a check, and it doesn't come back.
 
 ## How the loop works
 1. **A doer** with a tight brief does one narrow job.
-2. **A checker**, fresh and read-only, marks the output against a written list of what good looks like.
+2. **A checker**, fresh and read-only, marks the output against a written list of what good looks like. For some jobs that's you at first.
 3. **A coach** turns every miss into a small, reviewable change to the brief.
 4. **You** say yes or no. Every mistake you catch once becomes a check that catches it next time.
 
@@ -31,6 +50,7 @@ This kit is the set-up from a working system that runs a real business's content
 
 ## What's in it
 ```
+START_HERE.md           the first-time walkthrough (point Claude at it once)
 CLAUDE.md               your project's rules (short; Claude reads it every session)
 WHERE_WE_LEFT_OFF.md    the handover, so every session starts where the last one stopped
 READY_QUEUE.md          approved jobs in doing order
@@ -48,7 +68,7 @@ tools/brief_delta.py    makes the coach change the brief by small edits, never a
 ## The rules that make it work
 - **One agent, one kind of output.** The moment it does two jobs, the checker can't tell what good looks like.
 - **The checker never sees the doer's notes** and never edits anything. Fresh eyes every time.
-- **Scripts gather, AI judges.** Fetching, counting and link-checking are scripts: cheaper, and they don't make things up.
+- **Rules you can count become scripts.** Claude forgets rules you tell it; a script checks the same way every time and costs nothing. Fetching, counting and link-checking are scripts too. Scripts gather, AI judges.
 - **Show it good examples.** Up to 10 outputs you liked, each with why. "More like this" teaches faster than rules.
 - **Small edits only.** Rewritten briefs quietly lose detail; the coach edits, and `brief_delta.py` refuses a silent loss.
 - **Measures are tripwires, not targets.** Count fails per run and how often you correct it, and watch them fall.
