@@ -2,6 +2,8 @@
 
 An agent that gets better every time it gets something wrong. Clone or download this repo, open the folder in Claude (Claude Code, or a Claude project with file access), type `/start`, and it asks you for three things.
 
+**Early version.** It works, and it runs real agents for the author every day, but you may be one of the first people to set it up from scratch. If you get stuck, say where in this repo's Discussions tab; that's how it gets better.
+
 ## Start here: three things
 1. **Tell it your job and the one task you want done.** One job that repeats and has one kind of output: a weekly report, a first draft of a post, a reply to a type of email. Talk it rather than type it; you'll say far more.
 2. **Give it one good example and one bad one.** Something you'd be happy with, something you wouldn't, and a line on why. No good one yet? Say so: its first run becomes your good one once you like it.
@@ -53,3 +55,6 @@ tools/brief_delta.py    makes the coach change the brief by small edits, never a
 
 ## Questions
 Ask in this repo's Discussions tab. Answers stay findable for the next person.
+
+## Who made this
+Ben Austen, a data and commercial leader who builds agents for his own businesses and wanted others to skip the trial and error. [LinkedIn](https://www.linkedin.com/in/ben-austen-7aa79243/). Shared under the MIT licence (see `LICENSE`): use it, change it, keep the notice.
