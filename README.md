@@ -3,37 +3,38 @@
 An agent that gets better every time it gets something wrong. You don't need to be technical, and you don't need to know what CLAUDE.md or skills are: it walks you through it.
 
 ## First: where are you using Claude?
-- **The Claude desktop app** (recommended) or **Claude Code**: carry on below.
+- **The Claude desktop app** (recommended) or **Claude Code**: carry on below. Whichever you use, Claude needs two things: your folder attached, so it can read and write files there, and the power to run commands in it (the kit's checks are small Python scripts). Claude Code can do both. In the desktop app, use a mode where you can attach a folder; a plain chat with no folder can't save anything. If Claude says it can't run commands there, use Claude Code instead.
 - **Claude in a web browser**: this won't work there, because your agent has to save files on your computer between chats. [Download the Claude desktop app](https://claude.ai/download), then come back here.
 
 ## First time: four steps
 1. **Pick where your one Claude folder will live.** Just one, for everything: this kit, every agent you build and everything they make. You don't need a new folder per agent; new agents go inside this one. Put it somewhere backed up, like Google Drive, iCloud or OneDrive, and set it to keep files on this computer (not "online only"), or Claude can't see them. Not your Downloads folder.
 2. **Put the kit in it.** On this page, click the green **Code** button, then **Download ZIP**. Unzip it: you get a folder called `self-improving-agent-kit-main`. Rename that folder `Claude` and move the whole folder to where you want it (it has hidden files inside, so move the folder, not the files in it). That folder is now your Claude folder. (Or `git clone` it there if you know git. Your own files will change from the first chat, so to take kit updates later, look at what changed here first and copy across what you want, rather than a blind `git pull`.)
-3. **Open it in Claude.** Start a new chat in the Claude desktop app and add your Claude folder to it, or open the folder in Claude Code. To check it worked, ask "what files can you see?": it should list `README.md`, `START_HERE.md` and the rest. If it says it can't see any files, the folder isn't attached yet.
+3. **Open it in Claude.** Start a new chat in the Claude desktop app and attach your Claude folder to it, or open the folder in Claude Code. To check it worked, ask "what files can you see?": it should list `README.md`, `START_HERE.md` and the rest. If it says it can't see any files, the folder isn't attached yet. Claude also checks it can run the scripts before it starts; if it can't, it'll tell you to switch to Claude Code.
 4. **Type:** `Read START_HERE.md and follow it.`
 
 Claude will ask to read and write files in that folder. That's expected; say yes. If anything asks to touch something outside your folder, say no and ask why.
 
-It then checks the folder, asks if you've done this before (and explains how it all works if not), sets up your start and close, and asks you for three things.
+It then checks the folder, asks if you've done this before (and explains how it all works if not), sets up your start and close, and asks you for the three things below.
 
 **Early version.** It works, and it runs real agents for the author every day, but you may be one of the first people to set it up from scratch. If you get stuck, say where in this repo's Discussions tab; that's how it gets better.
 
 ## Start here: three things
-1. **Tell it your job and the one task you want done.** One job that repeats and has one kind of output: a weekly report, a first draft of a post, a reply to a type of email. Talk it rather than type it; you'll say far more.
+1. **Tell it your job and the one task you want done.** The bigger job first, then one task that repeats and has one kind of output: a weekly report, a first draft of a post, a product description, a reply to a type of email. Talk it rather than type it; you'll say far more.
 2. **Give it one good example and one bad one.** Something you'd be happy with, something you wouldn't, and a line on why. No good one yet? Say so: its first run becomes your good one once you like it.
-3. **Run it once and say what's wrong.** Every fix you say out loud becomes a check, so it doesn't make that mistake again.
+3. **Say who checks each output to start with.** You, or Claude against a written list. Some jobs need your eye at first; it moves to Claude once the list is good enough.
 
-That's all you have to do to start. Everything else, Claude asks for later, one step at a time, only when it's needed, and tells you why in a line:
+That's all the first chat asks. Everything else, Claude asks for later, one step at a time, only when it's needed, and tells you why in a line:
 
 | it asks for | when | why |
 |---|---|---|
-| a 15-minute voice grill (`/voice`) on how you talk | before the first run, only if the agent writes as you | tools that strip out AI-sounding phrases can't make it sound like you; only your voice file does |
+| a voice grill (`/voice`): about four rounds of talking plus a test paragraph, so set aside half an hour or more | first, only if the agent writes in a voice: yours, or your business's (posts, emails, product descriptions) | tools that strip out AI-sounding phrases can't make it sound like you; only your voice file does |
 | a pick from a short list of people worth studying (or your own) | before it writes the brief | it learns from people doing the job well, not from guesses; it'll ask once to read those few web pages |
 | an OK on its brief | before the first run | so it does the job you meant |
 | an OK on its Mark Scheme (the answer key: what every output is marked against), one row at a time | before the first run | that list is what every output gets marked against |
+| one trial run: you say what's wrong | once the Mark Scheme is OK'd | every fix you say out loud becomes a check, so that mistake doesn't come back |
 | a yes or no on a suggested fix | after any run that missed | you stay in charge of what it learns |
 
-Pre-flight checks run by themselves; you only hear about them if one blocks a run.
+Pre-flight checks (a script that checks the agent's files before every run) run by themselves; you only hear about them if one blocks a run.
 
 ## Every time after that
 Open a new chat with your Claude folder and type `/start` (or, if that command isn't there, `Read CLAUDE.md and do the start`). Do one job. Then `/close` (or `Do the close`), which writes the handover so the next chat starts where you stopped. Claude doesn't remember one chat in the next; the folder does. Short chats drift less than long ones.
@@ -60,7 +61,7 @@ answers/                everything you've said, word for word, so nothing gets a
 method/METHOD.md        the method: words, set-up stages, the 7-part brief, the Mark Scheme, Marker, Teacher
 method/RECOMMENDED.md   people worth studying, by job, offered when it's time to research
 method/RECOMMENDATION_CHECK.md  a fresh second opinion on any suggestion before you see it
-voice/VOICE.md          how you talk, for any agent that writes in your name (built by the /voice grill)
+voice/VOICE.md          how you (or your business) sound, for any agent that writes in that voice (built by the /voice grill)
 voice/STARTER_NEVER.md  an optional starter never-say list of generic AI tells
 agents/_example/        one agent, every file, ready to fill in
 tools/kit_check.py      pre-flight and gate: an agent won't run on files nobody checked
@@ -69,6 +70,7 @@ tools/apply_candidate.py  puts an approved Teacher suggestion live in one step, 
 tools/decision_wiring.py  checks that an answer which changed a rule really reached the file (answers/DECISIONS.csv)
 tools/report_cap.py     counts a report's words against the cap in its brief
 tools/queue_check.py    names any agreed job that has sat in the queue for more than 3 days
+tools/never_say.py      checks a draft against the never-say list in voice/VOICE.md
 .claude/skills/         /start, /close, /agent and /voice
 ```
 

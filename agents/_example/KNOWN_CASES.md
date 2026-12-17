@@ -1,4 +1,4 @@
-# <agent name>: known cases (NEVER shown to the Student or the Marker)
+# <agent name>: known cases (never shown to the Student; the Marker sees each case's output only, never your verdict or the must PASS / must FAIL columns)
 Each case: the output (path), your verdict, and what the Marker must PASS and FAIL, written BEFORE the Marker runs.
 
 | case | output | your verdict | must PASS | must FAIL |

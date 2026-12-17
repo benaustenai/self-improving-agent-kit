@@ -1,5 +1,5 @@
 # Starter never-say list (optional: switch it on, or build your own)
-The generic AI tells from the author's own word checker, built up from drafts he caught and rejected on his own business. Business-specific words have been taken out. To use it, copy the lines you agree with into the never-say section of `voice/VOICE.md`. Delete any that you actually say. Then keep adding your own.
+The generic AI tells from the author's own word checker, built up from drafts he caught and rejected on his own business. Business-specific words have been taken out. To use it, copy the words you agree with onto a `- never:` line in `voice/VOICE.md`, split by ` · ` (`tools/never_say.py` checks those), and any moves you agree with onto `- never (move):` lines (the Marker judges those). Delete any that you actually say. Then keep adding your own.
 
 Prefer to build your own? Start from an open list such as stop-slop (github.com/hardikpandya/stop-slop) and keep only what reads fake to you.
 

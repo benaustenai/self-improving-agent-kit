@@ -7,12 +7,12 @@ description: Build, run or change an agent on the self-improving method (Student
 
 ## Build (method "Setting up an agent", in order)
 The owner has given three things (job and task, one good and one bad example, who checks each output to start with). Ask for nothing else up front. Do the stages in order and ask for each owner step only when you reach it, one at a time, with a one-line reason ("so it sounds like you", "so it learns from people doing this well"):
-- Copy `agents/_example/` to `agents/<name>/`; save their examples as known cases (a missing good one becomes `pending trial`).
-- Writes in the owner's name and `voice/VOICE.md` still has `<...>` gaps: run the `/voice` grill first, no tools. That grill is a chat's worth on its own: in the first chat, stop and close once they OK VOICE.md; research and the brief come next chat.
-- Research: show `method/RECOMMENDED.md` for this kind of job; they pick or choose their own; ask once for just those few web pages; read only those (if the work can't be read, ask once, don't loop).
+- Copy `agents/_example/` to `agents/<name>/` (the name they OK'd in the first chat); save their examples as known cases (a missing good one becomes `pending trial`).
+- Writes in a voice (the owner's or their business's: posts, emails, product descriptions) and `voice/VOICE.md` still has `<...>` gaps: run the `/voice` grill first, no tools. That grill is a chat's worth on its own: in the first chat, stop and close once they OK VOICE.md; research and the brief come next chat.
+- Research: show `method/RECOMMENDED.md` for this kind of job (no section fits: suggest three with links, method stage 3); they pick or choose their own, and the pick goes in the agent's `RESEARCH.md`; ask once for just those few web pages; read only those (if the work can't be read, ask once, don't loop).
 - Brief: walk the 7 parts with a suggested answer for each; their OK.
 - Mark Scheme, separately, row by row with evidence; their OK.
-- Your own steps, no asking: fill the rest, prove the Marker blind on the known cases (one fresh subagent per case, expectations written first), `python3 tools/kit_check.py check agents/<name>` until PASS. Tell them only if something blocks.
+- Your own steps, no asking: fill the rest, prove the Marker blind on the known cases (one fresh subagent per case, shown the case's output and material but never its expectations, which are written first; can't start subagents? see method "The words"), `python3 tools/kit_check.py check agents/<name>` until PASS. Tell them only if something blocks.
 - Then their run: one trial run, marked as a trial; they say what's wrong; that goes into LESSONS and, the second time, the Mark Scheme. Drafts waiting on them start with `DRAFT` on line 1; pre-flight fails until their yes replaces it.
 
 ## Run
