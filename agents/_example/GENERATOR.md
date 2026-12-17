@@ -1,6 +1,6 @@
 <!-- LIVE <date> (your yes: "<your words>", <time>) -->
 # <agent name>: brief v1
-Model: <Claude fills this in, not you: the Claude model the Marker proof ran on (see KNOWN_CASES.md § Proof log)>
+Model: <Claude fills this in, not you: the Claude model the Student runs on, the one its trial run passed with>
 
 ## 1. What and why
 Job: <who ends up using what this agent makes> wants to <what they are trying to get done>; after reading it we want them to <what should happen next>.

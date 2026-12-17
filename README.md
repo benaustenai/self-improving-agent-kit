@@ -84,6 +84,9 @@ tools/loose_ends.py     every hand-over that started and didn't finish, with a c
 tools/promises.py       what you agreed, tested for whether it's actually true
 tools/rule_coverage.py  Mark Scheme rows checked by eye that should be scripts
 tools/checker_agreement.py  rows your two Markers disagree on (unclear rows)
+method/SEVERAL.md       once several agents run: the ready-made manager, efficiency and strategy agents
+agents/_manager/, _efficiency/, _strategy/  ready-made agents that watch the others, switched on when you need them
+tools/template_rollout.py  every agent has every line of the template; change one, change them all
 extras/review-board/    optional: a phone-friendly page of cards for every decision waiting on you (needs artifacts that keep data)
 .claude/skills/         /start, /close, /agent and /voice
 ```

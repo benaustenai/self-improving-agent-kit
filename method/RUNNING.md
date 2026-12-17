@@ -35,6 +35,9 @@ The start skill runs these after `session_check.py start`:
 - `python3 tools/checker_agreement.py`: rows your two Markers disagree on. Rewrite the top one so it can only be read one way.
 - `python3 tools/cost_log.py summary --days 7`: what each agent cost this week, and per output. A change that made it dearer without making it better gets looked at.
 - `python3 tools/tasks.py check`: every task row is complete and its reports start with `NEEDS YOU:`.
+- `python3 tools/template_rollout.py`: every agent has every line of the template.
+
+Two or three agents running? `method/SEVERAL.md`: ready-made manager, efficiency and strategy agents that run these for you and send one short report.
 
 ## Promises
 Whenever you say yes to something that outlives the chat ("from now on the agent will..."), Claude adds a row to `answers/PROMISES.csv` with a test that looks for the job being done, not for a note saying it should be. `promises.py` runs the tests. A row only comes off when you drop it.
