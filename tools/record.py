@@ -23,17 +23,26 @@ STOP = set('a an and are as at be but by can do does for from had has have how i
            'would you your yes about any did just one out up get use want'.split())
 
 
+def stem(w):
+    for suf in ('ing', 'ers', 'ies', 'es', 'ed', 'er', 's'):
+        if len(w) > len(suf) + 3 and w.endswith(suf): return w[:-len(suf)]
+    return w
+
+
 def words(t):
-    return [w for w in re.findall(r"[a-z0-9']+", t.lower()) if w not in STOP and len(w) > 2]
+    return [stem(w) for w in re.findall(r"[a-z0-9']+", t.lower()) if w not in STOP and len(w) > 2]
 
 
 def lines(root):
     out = []
     for g in RECORD_GLOBS:
         for p in sorted(glob.glob(os.path.join(root, g), recursive=True)):
-            if '/_' in p.replace(root, ''): continue   # skip the _example / _writing_starter templates
+            rel = os.path.relpath(p, root)
+            if '/_' in '/' + rel.replace(os.sep, '/'): continue   # skip the _example / _writing_starter templates
+            b = os.path.basename(p)
+            if b == 'README.md' or b.startswith('Q_') or '_VERDICT' in b: continue   # questions and checks, not the owner's words
             for n, l in enumerate(open(p, encoding='utf-8', errors='replace'), 1):
-                if l.strip() and not l.lstrip().startswith(('#', '|---', '<!--')):
+                if l.strip() and not l.lstrip().startswith(('#', '|---', '<!--')) and not re.search(r'<[a-z][^<>]{2,}>', l):
                     out.append((os.path.relpath(p, root), n, l.strip()))
     return out
 
@@ -91,6 +100,10 @@ def selftest():
     assert ask(d, q, quiet=True) == [], 'checked question failed'
     open(q, 'w').write('1. Which logo colour?\n   Record checked: none relevant: never discussed colours\n')
     assert ask(d, q, quiet=True) == []
+    open(os.path.join(d, 'answers', 'Q_2027-01-06_x.md'), 'w').write('1. Which day should the weekly report go out?\n')
+    assert all('Q_' not in h[1] for h in find(d, 'weekly report day')), 'a question file counted as an answer'
+    open(os.path.join(d, 'answers', 'A_2027-01-07.md'), 'w').write('- 09:00 who checks: "Me, to start."  Read as: the owner checks each newsletter\n')
+    assert any('A_2027-01-07' in h[1] for h in find(d, 'who checks each newsletter')), find(d, 'who checks each newsletter')
     print('RECORD SELFTEST OK')
 
 

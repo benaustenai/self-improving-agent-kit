@@ -10,12 +10,15 @@ so you can see which agent costs most and whether a change made it cheaper.
     python3 tools/cost_log.py selftest
 
 Where the numbers come from: when Claude runs a step as a subagent, its completion notice gives total tokens and
-duration; copy those. For a step Claude did itself in the chat, use --tokens 0 and say so with --note.
+duration; copy those. No subagents (each step a new chat)? There's no count to copy: log --tokens 0 with
+--note "new chat, no count shown" and the minutes you watched it take. Steps: student, marker, marker2, teacher,
+research, tiebreak, session, other.
 """
 import argparse, csv, datetime, os, sys, tempfile
 from collections import defaultdict
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get('KIT_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STEPS = ('student', 'marker', 'marker2', 'teacher', 'research', 'tiebreak', 'session', 'other')
 HEADER = ['date', 'time', 'agent', 'step', 'model', 'tokens', 'minutes', 'output', 'note']
 
 
@@ -26,6 +29,9 @@ def path(root):
 def add(root, a):
     if a.tokens < 0 or a.minutes < 0:
         sys.exit('REFUSED: tokens and minutes must be 0 or more')
+    if a.step not in STEPS: sys.exit(f'REFUSED: step must be one of {", ".join(STEPS)}')
+    if a.tokens == 0 and not a.note: sys.exit('REFUSED: --tokens 0 needs --note saying why (e.g. "new chat, no count shown")')
+    if a.output: a.output = os.path.normpath(os.path.relpath(os.path.abspath(os.path.join(root, a.output)) if not os.path.isabs(a.output) else a.output, root))
     if not os.path.isdir(os.path.join(root, 'agents', a.agent)):
         sys.exit(f'REFUSED: no agent folder agents/{a.agent}')
     p = path(root); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -64,6 +70,11 @@ def selftest():
     a = A(); a.agent, a.step, a.model, a.tokens, a.minutes, a.output, a.note = 'demo', 'student', 'sonnet', 1000, 2.0, 'out1.md', ''
     add(d, a); a.step, a.tokens = 'marker', 500; add(d, a)
     s = summary(d, 0); assert s['demo'][0] == 1500 and s['demo'][2] == 2, s
+    a.step = 'studnet'
+    try: add(d, a); assert False, 'a misspelt step was logged'
+    except SystemExit as e: assert 'step must be' in str(e)
+    a.step, a.output = 'teacher', './out1.md'; add(d, a)
+    assert sum(1 for k in csv.DictReader(open(path(d))) if k['output'] == 'out1.md') == 3, 'one output logged under two spellings'
     a.agent = 'nope'
     try: add(d, a); assert False, 'unknown agent was logged'
     except SystemExit as e: assert 'REFUSED' in str(e)

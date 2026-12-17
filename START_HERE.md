@@ -14,6 +14,8 @@ Then ask: "Where is this folder on your computer? For example Downloads, Documen
 
 If they want to stay where they are, that's their call: carry on.
 
+If the folder already held their own files before the kit went in (their own notes, or their own `CLAUDE.md`), say so in one line and keep everything of theirs. If they had their own `CLAUDE.md`, the kit's copy wasn't copied over it: add the kit's Routing table and Rules (from the kit's `CLAUDE.md` on GitHub, or the copy in `self-improving-agent-kit-main` if they kept it) to the end of theirs, show them, and carry on.
+
 Then tell them, in one line, what you'll ask permission for: reading and writing files in this folder only. If anything ever asks to touch something outside this folder, they should say no and ask why.
 
 ## 2. Ask if they've done this before
@@ -55,7 +57,7 @@ Tell them, in one line each:
 - "The first two or three runs will miss obvious things and ask some daft questions. That's normal. Every time you say what's wrong, it becomes a check, and that mistake doesn't come back."
 - "From here I'll ask for anything else only when we need it, one step at a time, and say why."
 
-Then follow the build in `.claude/skills/agent/SKILL.md` (which follows `method/METHOD.md`). Don't try to finish it in this chat: stop once they've OK'd the brief, and close. (An agent that writes in a voice, theirs or their business's, starts with the voice grill instead: stop once they've OK'd VOICE.md. Its test paragraph is a small piece of the real job, such as one product description, so the first chat still ends with something they can use.) The Mark Scheme, Marker and first run are the next chat. Tell them that before you start, so stopping doesn't feel like it broke.
+Then follow the build in `.claude/skills/agent/SKILL.md` (which follows `method/METHOD.md`). Don't try to finish it in this chat: stop once they've OK'd the brief, and close. (An agent that writes in a voice, theirs or their business's, starts with the voice grill instead: stop once they've OK'd VOICE.md. Its test paragraph is a small piece of the real job, such as one product description, so the first chat still ends with something they can use.) The Mark Scheme, Marker and first run are the next chat. (For a writing agent, the next chat is research and the brief, and the Mark Scheme and first run are the one after: the voice grill used up the first.) Tell them that before you start, so stopping doesn't feel like it broke.
 
 ## 7. First close
 When this first chat ends (once the brief is OK'd, or VOICE.md for a writing agent, or sooner if they need to stop), do the close (`.claude/skills/close/SKILL.md`) so the next chat starts where this one stopped. Show them the top of `WHERE_WE_LEFT_OFF.md` so they can see what it saved.

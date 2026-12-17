@@ -65,7 +65,7 @@ def checks(d):
 
 
 LEVELS = ['brief', 'mark scheme', 'known cases', 'research', 'launch']
-LEVELS_FROM = '2026-12-18'   # CHANGES.md lines dated from the day this rule reached the kit
+LEVELS_FROM = '2026-12-17'   # CHANGES.md lines dated from the day this rule reached the kit
 FED = re.compile(r'FED:\s*(none,\s*(?P<why>.{20,})|(?P<file>\S+)\s+"(?P<words>[^"]+)")')
 
 
@@ -124,7 +124,7 @@ def later_checks(d):
 def digest(d):
     h = {}
     for r, _, fs in os.walk(d):
-        if os.sep + 'runs' in r or os.sep + 'versions' in r: continue
+        if os.sep + 'runs' in r or os.sep + 'versions' in r or os.sep + 'material' in r: continue   # run inputs and outputs don't close the gate
         for f in sorted(fs):
             if f.endswith('.md') and not (r == d and f == 'LESSONS.md'):   # the Student adds a lesson every run; that alone mustn't close the gate
                 p = os.path.join(r, f); h[os.path.relpath(p, d)] = hashlib.sha256(open(p, 'rb').read()).hexdigest()

@@ -38,10 +38,11 @@ def files_under(root, targets):
 
 
 def save(root, targets, stamp=None):
-    stamp = stamp or datetime.datetime.now().strftime('%Y-%m-%d_%H%M%S')
-    dest = os.path.join(root, 'backups', stamp)
-    if os.path.exists(dest): sys.exit(f'REFUSED: {dest} already exists')
-    fs = files_under(root, targets); man = []
+    fs = files_under(root, targets); man = []   # check the paths first, so a bad path is the error you see
+    base = stamp or datetime.datetime.now().strftime('%Y-%m-%d_%H%M%S'); dest = os.path.join(root, 'backups', base); n = 2
+    while os.path.exists(dest):
+        if stamp: sys.exit(f'REFUSED: {dest} already exists')
+        dest = os.path.join(root, 'backups', f'{base}_{n}'); n += 1
     for f in fs:
         rel = os.path.relpath(f, root); out = os.path.join(dest, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True); shutil.copy2(f, out); man.append((rel, sha(f)))
@@ -69,6 +70,9 @@ def selftest():
     open(os.path.join(dest, 'agents', 'a', 'f1.md'), 'w').write('x'); assert verify(dest) == ['changed agents/a/f1.md']
     try: save(d, ['../etc']); assert False
     except SystemExit as e: assert 'outside' in str(e)
+    d2 = save(d, ['agents']); d3 = save(d, ['agents']); assert d2 != d3, 'two saves in one second collided'
+    try: save(d, ['nope.md']); assert False
+    except SystemExit as e: assert 'does not exist' in str(e)
     print('BACKUP SELFTEST OK')
 
 

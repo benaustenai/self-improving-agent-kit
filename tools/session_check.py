@@ -57,6 +57,10 @@ def close(root, today=None):
     p = os.path.join(root, 'WHERE_WE_LEFT_OFF.md')
     if os.path.exists(p) and today not in '\n'.join(open(p, encoding='utf-8').read().splitlines()[:10]):
         out.append(f'HANDOVER not rewritten today: no {today} in the top 10 lines of WHERE_WE_LEFT_OFF.md')
+    if os.path.exists(p):
+        rec = '\n'.join(open(p, encoding='utf-8').read().splitlines()[:12])
+        if re.search(r'\*\*(Shipped|Waiting on the owner):\*\*\s*<', rec) or 'NEXT: <' in rec:
+            out.append('HANDOVER still has the template gaps (<...>) in its top lines: write what this session did')
     if os.path.exists(os.path.join(root, 'answers', 'DECISIONS.csv')):
         code, txt = tool(root, 'decision_wiring.py', 'check')
         out += [l for l in txt.splitlines() if 'NOT WIRED' in l]
@@ -80,6 +84,8 @@ def selftest():
     os.remove(os.path.join(d, 'agents', 'post', 'LESSONS.md'))
     c = close(d); assert any('not rewritten today' in x for x in c) and any('COST missing' in x for x in c), c
     today = datetime.date.today().isoformat()
+    open(os.path.join(d, 'WHERE_WE_LEFT_OFF.md'), 'w').write(f'_Last updated: {today} · NEXT: <the next job>_\n**Shipped:** <what>\n')
+    assert any('template gaps' in x for x in close(d)), close(d)
     open(os.path.join(d, 'WHERE_WE_LEFT_OFF.md'), 'w').write(f'_Last updated: {today}_\n')
     os.makedirs(os.path.join(d, 'runs')); open(os.path.join(d, 'runs', 'COSTS.csv'), 'w').write(f'date,time,agent\n{today},10:00,post,student,sonnet,1,1,,\n')
     assert close(d) == [], close(d)
