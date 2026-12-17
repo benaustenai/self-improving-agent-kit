@@ -7,14 +7,17 @@ Every Claude session on this project reads this file before doing anything. Keep
 ## Routing: when doing X, read Y first
 | when | read first |
 |---|---|
-| first time, or no agent in `agents/` but `_example` | `START_HERE.md`, step by step |
+| first time, or no agent in `agents/` but the `_` starters | `START_HERE.md`, step by step |
 | "start" or "do the start" | `.claude/skills/start/SKILL.md` |
 | "close" or "do the close" | `.claude/skills/close/SKILL.md` |
 | session start | `WHERE_WE_LEFT_OFF.md` lines 1-20, then `READY_QUEUE.md` |
 | building, running or changing any agent | `method/METHOD.md`, then the agent's folder in `agents/` |
-| before asking the owner anything | `answers/` (has it been answered already?) |
+| before asking the owner anything | `python3 tools/record.py find "<the question>"`: if they've answered, use it and say where; a list of questions passes `python3 tools/record.py ask <file>` first |
+| the owner talks through something as it happens (a meeting, a job, a test) | `python3 tools/note.py <topic> "<their words>"` BEFORE replying, word for word |
+| before anything risky (a bulk rename, a move, a clean-up, an agent rewriting many files) | `python3 tools/backup.py save <paths>`; count the files on disk before and after |
 | before any agent first writes in a voice (the owner's or their business's) | `/voice` (the voice grill) fills `voice/VOICE.md`; a humanizer alone won't make it sound like them |
 | checking a draft written in that voice | `python3 tools/never_say.py check <draft>` |
+| after every agent step (Student, Marker, Teacher) | `python3 tools/cost_log.py add ...`: time and tokens from the step's completion notice; `summary` shows what each agent costs |
 
 ## Rules
 1. Every agent follows `method/METHOD.md`. No special one-off agents.

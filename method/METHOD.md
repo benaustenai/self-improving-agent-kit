@@ -92,7 +92,7 @@ The Student never reads KNOWN_CASES, VERIFIER or COACH.
 2. The Student, fresh, reads LESSONS → GENERATOR → VOICE (if it writes in your name) → GOOD_EXAMPLES → ANSWER_KEY, writes its output.
 3. The Marker, fresh, writes VERDICT.md. You spot-check two marks.
 4. Any FAIL → the Teacher.
-5. Log tokens and minutes from the run; the Student adds one line to LESSONS.
+5. Log tokens and minutes for every step with `tools/cost_log.py add`; `cost_log.py summary` shows what each agent costs per output, so you can see whether a change made it cheaper. The Student adds one line to LESSONS.
 6. You see the output, its FAILS line and the Teacher's suggestion, with any questions as one numbered list.
 
 ## Size the run to the change

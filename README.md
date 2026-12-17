@@ -64,6 +64,7 @@ method/RECOMMENDATION_CHECK.md  a fresh second opinion on any suggestion before 
 voice/VOICE.md          how you (or your business) sound, for any agent that writes in that voice (built by the /voice grill)
 voice/STARTER_NEVER.md  an optional starter never-say list of generic AI tells
 agents/_example/        one agent, every file, ready to fill in
+agents/_writing_starter/ optional: a writing agent with its Mark Scheme pre-filled (posts, emails, descriptions in your voice)
 tools/kit_check.py      pre-flight and gate: an agent won't run on files nobody checked
 tools/brief_delta.py    makes the Teacher change the brief by small edits, never a rewrite
 tools/apply_candidate.py  puts an approved Teacher suggestion live in one step, keeping the old brief
@@ -71,6 +72,11 @@ tools/decision_wiring.py  checks that an answer which changed a rule really reac
 tools/report_cap.py     counts a report's words against the cap in its brief
 tools/queue_check.py    names any agreed job that has sat in the queue for more than 3 days
 tools/never_say.py      checks a draft against the never-say list in voice/VOICE.md
+tools/record.py         searches everything you've said before Claude asks you anything (ask once)
+tools/cost_log.py       time and tokens for every agent step; `summary` shows cost per agent and per output
+tools/session_check.py  the checks the start and close run: stale jobs, closed gates, corrections not fed back, missing cost lines
+tools/note.py           saves what you say as it happens, word for word, before Claude replies
+tools/backup.py         a checked copy before anything risky
 .claude/skills/         /start, /close, /agent and /voice
 ```
 

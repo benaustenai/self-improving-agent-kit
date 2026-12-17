@@ -48,7 +48,7 @@ Ask these one at a time (the first thing takes two questions), and suggest they 
 
 After each answer, write it into `answers/A_YYYY-MM-DD.md` (today's date) word for word. Once all four answers are in, fill the project section at the top of `CLAUDE.md` and suggest a short name for the agent (for example `price-report`); their OK fixes the name, and step 6 makes the folder `agents/<name>/`.
 
-Then decide, don't ask, whether the agent writes in a voice: does its output go out as words people read as theirs or their business's (a post, an email, a product description, a reply)? Say your call in one line; ask only if it's unclear.
+Then decide, don't ask, whether the agent writes in a voice: does its output go out as words people read as theirs or their business's (a post, an email, a product description, a reply)? Say your call in one line; ask only if it's unclear. If it does, offer the writing starter in one line: "There's a writing-agent starter in `agents/_writing_starter/` with about a dozen checks already written, things like no made-up experience, no unchecked facts and no bare praise. We'd go through them one at a time and you keep, change or delete each. Want to start from it?" A yes means step 6 copies that folder instead of `_example`.
 
 ## 6. Set expectations, then build
 Tell them, in one line each:
