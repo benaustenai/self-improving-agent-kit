@@ -84,6 +84,7 @@ tools/loose_ends.py     every hand-over that started and didn't finish, with a c
 tools/promises.py       what you agreed, tested for whether it's actually true
 tools/rule_coverage.py  Mark Scheme rows checked by eye that should be scripts
 tools/checker_agreement.py  rows your two Markers disagree on (unclear rows)
+extras/review-board/    optional: a phone-friendly page of cards for every decision waiting on you (needs artifacts that keep data)
 .claude/skills/         /start, /close, /agent and /voice
 ```
 
