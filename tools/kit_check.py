@@ -57,7 +57,8 @@ def checks(d):
     if 'Read voice/VOICE.md first' in g:   # a writing agent (its brief says so): its shared voice file must be live too
         vp = os.path.normpath(os.path.join(d, '..', '..', 'voice', 'VOICE.md'))
         v = open(vp, encoding='utf-8').read() if os.path.isfile(vp) else None
-        row('voice file live', v is not None and not DRAFT.search(v), 'voice/VOICE.md missing' if v is None else ('voice/VOICE.md still DRAFT: run the voice interview' if DRAFT.search(v) else 'voice/VOICE.md is live'))
+        unfilled = v is not None and bool(PLACEHOLDER.search(v))
+        row('voice file live', v is not None and not DRAFT.search(v) and not unfilled, 'voice/VOICE.md missing' if v is None else ('voice/VOICE.md still DRAFT: run the voice interview' if DRAFT.search(v) else ('voice/VOICE.md still has <...> gaps: run /voice' if unfilled else 'voice/VOICE.md is live')))
     left = sorted({m for f in CONTENT for m in PLACEHOLDER.findall(read(d, f) or '')})
     row('no placeholders left', not left, f'unfilled: {left[:6]}' if left else 'every <...> filled')
     return out
@@ -86,6 +87,20 @@ def levels_problems(line):
     return probs
 
 
+def unfed_corrections(d):
+    """CORRECTION lines in LESSONS.md whose FED: part is missing or names words not in that file."""
+    root = os.path.normpath(os.path.join(d, '..', '..')); unfed = []
+    for l in (read(d, 'LESSONS.md') or '').splitlines():
+        if not re.match(r'^\s*-?\s*CORRECTION\b', l): continue
+        m = FED.search(l)
+        if not m: unfed.append(l.strip()[:70]); continue
+        if m.group('file'):
+            f = m.group('file')
+            txt = next((open(p, encoding='utf-8').read() for p in (os.path.join(d, f), os.path.join(root, f)) if os.path.isfile(p)), '')
+            if m.group('words') not in txt: unfed.append(f'{l.strip()[:50]} (words not found in {f})')
+    return unfed
+
+
 def later_checks(d):
     """Rules added 17 Dec 2026: every change looked at on every level; every correction fed back; no answered suggestion left waiting."""
     out = []
@@ -97,16 +112,7 @@ def later_checks(d):
             p = levels_problems(l)
             if p: bad.append(f'{m.group(1)}: {"; ".join(p)}')
     out.append(('changes on every level', not bad, '; '.join(bad[:3]) if bad else 'each change says what happened to the brief, Mark Scheme, known cases, research and launch'))
-    root = os.path.normpath(os.path.join(d, '..', '..'))
-    unfed = []
-    for l in (read(d, 'LESSONS.md') or '').splitlines():
-        if not re.match(r'^\s*-?\s*CORRECTION\b', l): continue
-        m = FED.search(l)
-        if not m: unfed.append(l.strip()[:70]); continue
-        if m.group('file'):
-            f = m.group('file')
-            txt = next((open(p, encoding='utf-8').read() for p in (os.path.join(d, f), os.path.join(root, f)) if os.path.isfile(p)), '')
-            if m.group('words') not in txt: unfed.append(f'{l.strip()[:50]} (words not found in {f})')
+    unfed = unfed_corrections(d)
     out.append(('corrections fed back', not unfed, f'not fed yet: {unfed[:2]}' if unfed else 'every CORRECTION line names the file that now holds it'))
     cd = os.path.join(d, 'versions', 'candidates')
     answered = [f for f in (sorted(os.listdir(cd)) if os.path.isdir(cd) else []) if f.startswith('NOTE') and f.endswith('.md')
@@ -120,7 +126,7 @@ def digest(d):
     for r, _, fs in os.walk(d):
         if os.sep + 'runs' in r or os.sep + 'versions' in r: continue
         for f in sorted(fs):
-            if f.endswith('.md'):
+            if f.endswith('.md') and not (r == d and f == 'LESSONS.md'):   # the Student adds a lesson every run; that alone mustn't close the gate
                 p = os.path.join(r, f); h[os.path.relpath(p, d)] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
     return h
 
@@ -146,6 +152,10 @@ def gate(d, quiet=False):
     changed = sorted(f for f in set(now) | set(s['files']) if now.get(f) != s['files'].get(f))
     if changed:
         if not quiet: print(f'GATE CLOSED: changed since the stamp: {changed}; run `kit_check.py check` again')
+        return 1
+    unfed = unfed_corrections(d)
+    if unfed:
+        if not quiet: print(f'GATE CLOSED: a correction from the owner has not reached the agent yet: {unfed[:2]}; the Teacher feeds it, then the line ends FED: <file> "<words>"')
         return 1
     if not quiet: print(f'GATE OK: pre-flight stamp {s["time"]} still covers every agent file')
     return 0
@@ -175,7 +185,15 @@ def selftest():
         r.append(('a DRAFT voice file FAILs a writing agent', check(d, True) == 1))
         open(vf, 'w').write('# voice\n- plain talk\n')
         r.append(('a live voice file PASSes', check(d, True) == 0))
+        open(vf, 'w').write('# <owner name>: voice\n- <a line in your own words>\n')
+        r.append(('an unfilled voice template FAILs a writing agent', check(d, True) == 1))
+        open(vf, 'w').write('# voice\n- plain talk\n'); check(d, True)
         r.append(('gate opens after check', gate(d, True) == 0))
+        open(os.path.join(d, 'LESSONS.md'), 'a').write('\n2027-01-05: the run went fine\n')
+        r.append(('a run adding a lesson leaves the gate open', gate(d, True) == 0))
+        open(os.path.join(d, 'LESSONS.md'), 'a').write('CORRECTION 2027-01-05: "too stiff" (owner)\n')
+        r.append(('an unfed correction closes the gate', gate(d, True) == 1))
+        lf0 = os.path.join(d, 'LESSONS.md'); open(lf0, 'w').write(open(lf0).read().replace('CORRECTION 2027-01-05: "too stiff" (owner)\n', ''))
         open(os.path.join(d, 'GENERATOR.md'), 'a').write('\nnew rule\n')
         r.append(('an edit closes the gate', gate(d, True) == 1))
         k = open(os.path.join(d, 'ANSWER_KEY.md')).read()

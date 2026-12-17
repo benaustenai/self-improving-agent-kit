@@ -51,7 +51,7 @@ Tell them, in one line each:
 - "The first two or three runs will miss obvious things and ask some daft questions. That's normal. Every time you say what's wrong, it becomes a check, and that mistake doesn't come back."
 - "From here I'll ask for anything else only when we need it, one step at a time, and say why."
 
-Then follow the build in `.claude/skills/agent/SKILL.md` (which follows `method/METHOD.md`). Don't try to finish it in this chat: stop once they've OK'd the brief, and close. The Mark Scheme, Marker and first run are the next chat. Tell them that before you start, so stopping doesn't feel like it broke.
+Then follow the build in `.claude/skills/agent/SKILL.md` (which follows `method/METHOD.md`). Don't try to finish it in this chat: stop once they've OK'd the brief, and close. (An agent that writes in their name starts with the voice grill instead: stop once they've OK'd VOICE.md.) The Mark Scheme, Marker and first run are the next chat. Tell them that before you start, so stopping doesn't feel like it broke.
 
 ## 7. First close
-When this first chat ends (once the brief is OK'd, or sooner if they need to stop), do the close (`.claude/skills/close/SKILL.md`) so the next chat starts where this one stopped. Show them the top of `WHERE_WE_LEFT_OFF.md` so they can see what it saved.
+When this first chat ends (once the brief is OK'd, or VOICE.md for a writing agent, or sooner if they need to stop), do the close (`.claude/skills/close/SKILL.md`) so the next chat starts where this one stopped. Show them the top of `WHERE_WE_LEFT_OFF.md` so they can see what it saved.

@@ -71,7 +71,7 @@ The Student never reads KNOWN_CASES, VERIFIER or COACH.
 - Read-only. It writes one file, `VERDICT.md`. Line 1 `FAILS: <row ids>` or `FAILS: none`; line 2 `NEEDS YOU: none` or the items.
 - Per row: PASS / FAIL / N/A / CAN'T TELL, with where in the output and why. Never a guess.
 - Script checks run first; a script FAIL is a FAIL.
-- Where a verdict decides something you'll see, run two Markers; a row fails if either says so.
+- Where a verdict decides something you'll see, run two Markers; a row fails if either says so (a small change takes one: see "Size the run to the change").
 - Re-prove the Marker whenever the Mark Scheme or VERIFIER changes.
 
 ## The Teacher (COACH.md)
