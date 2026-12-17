@@ -9,6 +9,7 @@ description: Start a working session on this project. Use when the owner says /s
 1. Read `CLAUDE.md`, then `WHERE_WE_LEFT_OFF.md` lines 1-20 only.
 2. Read `READY_QUEUE.md` and say the top three rows in one line each.
 3. Run `python3 tools/session_check.py start`. Say each line it prints in plain words, one line each: a STALE row (agreed more than 3 days ago) is done before anything new; GATE CLOSED and UNFED name an agent that can't run until it's fixed; HANDOVER means a line of the handover is out of date. `START: OK` → say nothing.
+3b. Once anything runs on a schedule (`runs/TASKS.csv` has a row), also run `python3 tools/tasks.py missed`, `python3 tools/tasks.py batch`, `python3 tools/loose_ends.py` and `python3 tools/promises.py` (method/RUNNING.md). FIRE LATE: run that task now and say so. The batch goes to the owner as one list, the ones that need them first. BROKEN promises and OVER THE CAP are said before anything else.
 4. No job named? Take it from the PASTE THIS NEXT TIME opener and say in one line which job you're starting. Then start it.
 5. Before acting on anything the handover says (a file is broken, something waits on the owner), check it now. The handover says what was true when it was written.
 6. All session: the owner's answers go into `answers/A_<date>.md` word for word, the same turn. Finished jobs are marked done in the queue the same turn, so the session can end at any moment.

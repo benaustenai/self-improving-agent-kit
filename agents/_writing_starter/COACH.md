@@ -3,7 +3,7 @@ Run after any Marker FAIL or any correction from the owner. Read: GENERATOR.md (
 
 Write two files in versions/candidates/:
 - `GENERATOR_candidate_<date>.md`: the live brief plus SMALL edits, never a rewrite.
-- `NOTE_<date>.md`: one line per change, naming the failing row and DIRECT (says exactly what to do) or GUESS (why the agent keeps missing; at most one per round). Quote every live line you drop or change under `Removes:` or `Changes:`.
+- `NOTE_<date>.md`: line 2 is `KIND: <a short label for this kind of change, e.g. opening line, word cap, missing source>` (so `tools/tiers.py` can see which kinds the owner keeps approving); then one line per change, naming the failing row and DIRECT (says exactly what to do) or GUESS (why the agent keeps missing; at most one per round). Quote every live line you drop or change under `Removes:` or `Changes:`.
 
 `python3 tools/brief_delta.py check agents/<agent>/GENERATOR.md <candidate> <NOTE>` must pass.
 

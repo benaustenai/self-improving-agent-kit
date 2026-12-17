@@ -17,6 +17,8 @@ Every Claude session on this project reads this file before doing anything. Keep
 | before anything risky (a bulk rename, a move, a clean-up, an agent rewriting many files) | `python3 tools/backup.py save <paths>`; count the files on disk before and after |
 | before any agent first writes in a voice (the owner's or their business's) | `/voice` (the voice grill) fills `voice/VOICE.md`; a humanizer alone won't make it sound like them |
 | checking a draft written in that voice | `python3 tools/never_say.py check <draft>` |
+| setting an agent to run on a schedule, or anything about scheduled runs, tiers or promises | `method/RUNNING.md` |
+| the owner says yes to something that outlives the chat ("from now on...") | a row in `answers/PROMISES.csv` with a test, the same turn (`tools/promises.py`) |
 | after every agent step (Student, Marker, Teacher) | `python3 tools/cost_log.py add ...`: time and tokens from the step's completion notice; `summary` shows what each agent costs |
 
 ## Rules

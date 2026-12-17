@@ -77,6 +77,13 @@ tools/cost_log.py       time and tokens for every agent step; `summary` shows co
 tools/session_check.py  the checks the start and close run: stale jobs, closed gates, corrections not fed back, missing cost lines
 tools/note.py           saves what you say as it happens, word for word, before Claude replies
 tools/backup.py         a checked copy before anything risky
+method/RUNNING.md       once agents run on a schedule: missed runs, the morning batch, three tiers, loose ends, promises
+tools/tasks.py          scheduled runs: which missed, the morning batch of reports, task rows complete
+tools/tiers.py          kinds of change you keep approving, ready to stop needing you
+tools/loose_ends.py     every hand-over that started and didn't finish, with a cap
+tools/promises.py       what you agreed, tested for whether it's actually true
+tools/rule_coverage.py  Mark Scheme rows checked by eye that should be scripts
+tools/checker_agreement.py  rows your two Markers disagree on (unclear rows)
 .claude/skills/         /start, /close, /agent and /voice
 ```
 

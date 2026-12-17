@@ -119,4 +119,6 @@ Give every agent something it can count (run time, fails per run, how often you 
 ## Levels
 1 you change the brief yourself · **2 the agent suggests, you approve (the default)** · 3 the loop changes some things itself, only where pass/fail is exact (counts, links, prices), never for anything written in your name.
 
-Watch what you keep saying yes to. When you have approved the same kind of change several times in a row with no edits (say five), suggest that kind moves to "just happens, you're told after". You decide; a single no puts it back.
+Running agents on a schedule: `method/RUNNING.md` (missed runs, the morning batch, the three tiers, loose ends, promises).
+
+Watch what you keep saying yes to (`tools/tiers.py candidates` counts it). When you have approved the same kind of change several times in a row with no edits (say five), suggest that kind moves to "just happens, you're told after". You decide; a single no puts it back.
