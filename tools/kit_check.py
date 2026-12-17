@@ -13,7 +13,7 @@ FILES = ['GENERATOR.md', 'ANSWER_KEY.md', 'KNOWN_CASES.md', 'VERIFIER.md', 'COAC
 STAMP = 'PREFLIGHT_STAMP.json'
 CONTENT = ['GENERATOR.md', 'ANSWER_KEY.md', 'KNOWN_CASES.md', 'GOOD_EXAMPLES.md', 'RESEARCH.md']
 DRAFT = re.compile(r'^\s*(<!--\s*)?DRAFT\b', re.M)   # a file waiting on the owner's yes   # must be filled in; LAUNCH/COACH keep <run>-style slots
-PLACEHOLDER = re.compile(r'<[a-z][^<>\n]{2,}>')   # '<agent name>', '<your words>' ... left unfilled
+PLACEHOLDER = re.compile(r'<[a-z][^<>\n]{2,}>', re.I)   # '<agent name>', '<your words>' ... left unfilled
 
 
 def read(d, f):

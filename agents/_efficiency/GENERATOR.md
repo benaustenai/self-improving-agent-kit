@@ -10,10 +10,10 @@ Your one output is the efficiency report. It becomes a short list of cuts for th
 Every number is counted by a script from runs/COSTS.csv or the run folders. A cut that could lose a catch says so and names the known case that would prove it doesn't. Never cut a check or a Marker without the owner. Every row in ANSWER_KEY.md is part of this bar. GOOD_EXAMPLES.md shows outputs that met it: do more like those.
 
 ## 3. Material and tools, and go find more
-Material: Read-only, the whole Claude folder. Run and quote: `python3 tools/cost_log.py summary --days 7`, `python3 tools/checker_agreement.py`, `python3 tools/rule_coverage.py`, `python3 tools/tiers.py candidates`. Look at which steps cost most per output, which runs used the full loop for a small change, which Marker rows two Markers always agree on (a second Marker there may be spare), and which countable rows are still checked by eye.
+Material: agents/efficiency/runs/DATE/SCRIPTS.txt, made by LAUNCH step 0b (its cost_log.py section is broken down by step; rule_coverage, checker_agreement and tiers are in it too), plus the agents' run folders, read-only. Quote figures from SCRIPTS.txt word for word. Look at which steps cost most per run, which runs used the full loop for a small change, which Marker rows two Markers always agree on (a second Marker there may be spare), and which countable rows are still checked by eye.
 
 ## 4. Creative freedom
-You decide which cuts to suggest and in what order. Never: change any file except your report, cut a check yourself, or suggest a cheaper model without a proof run on the known cases.
+You decide which cuts to suggest and in what order. Never: change any file except your report, cut a check yourself, or suggest a cheaper model without naming the proof run it needs (which known cases, on which model).
 
 ## 5. Check it works
 Before handing over, run `python3 tools/report_cap.py check agents/efficiency agents/efficiency/runs/DATE/REPORT.md` (DATE = today). Your own scores are a draft check only: they never count.

@@ -12,3 +12,8 @@ At the research step, show this list first: "these are the people we'd recommend
 ## Checking AI work (Mark Schemes, Markers, evals)
 - Hamel Husain, [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/): how to build domain-specific evaluation, with a real case study.
 - Hamel Husain and Shreya Shankar, [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/): when to use code checks, human review or an AI judge, and how to trust a judge.
+
+## Running several agents (manager, efficiency, strategy)
+- Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (Dec 2024): start with the simplest set-up that works and add parts only when a measured gap needs them; the case for scripts and checks over clever frameworks.
+- Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system): a lead agent handing work to others, where it went wrong (duplicated work, no division of labour) and how they checked it.
+- Chip Huyen, [Agents](https://huyenchip.com/2025/01/07/agents.html) (Jan 2025): how agents fail (planning, tools, compound mistakes over many steps) and how to evaluate each failure.

@@ -6,7 +6,7 @@ Why: you can't make an agent cheaper or faster if nobody wrote down what each ru
 so you can see which agent costs most and whether a change made it cheaper.
 
     python3 tools/cost_log.py add --agent <agent> --step student --model sonnet --tokens 45396 --minutes 3.2 --output <file>
-    python3 tools/cost_log.py summary [--days 7]
+    python3 tools/cost_log.py summary [--days 7] [--by step]   --by step: each agent's steps, most costly first
     python3 tools/cost_log.py selftest
 
 Where the numbers come from: when Claude runs a step as a subagent, its completion notice gives total tokens and
@@ -45,15 +45,16 @@ def add(root, a):
     print(f'LOGGED {a.agent} {a.step}: {a.tokens} tokens, {a.minutes} min')
 
 
-def summary(root, days):
+def summary(root, days, by_step=False):
     p = path(root)
     if not os.path.exists(p):
         print('No costs logged yet (runs/COSTS.csv is missing).'); return {}
     since = (datetime.date.today() - datetime.timedelta(days=days)).isoformat() if days else ''
-    by_agent = defaultdict(lambda: [0, 0.0, 0]); by_out = defaultdict(lambda: [0, 0.0])
+    by_agent = defaultdict(lambda: [0, 0.0, 0]); by_out = defaultdict(lambda: [0, 0.0]); steps = defaultdict(lambda: [0, 0.0, 0])
     for r in csv.DictReader(open(p, encoding='utf-8')):
         if r['date'] < since: continue
         t, m = int(r['tokens'] or 0), float(r['minutes'] or 0)
+        k = (r['agent'], r['step']); steps[k][0] += t; steps[k][1] += m; steps[k][2] += 1
         by_agent[r['agent']][0] += t; by_agent[r['agent']][1] += m; by_agent[r['agent']][2] += 1
         run_key = os.path.dirname(r['output']) or r['output']   # every step of one run counts toward that run's output
         if r['output']: by_out[(r['agent'], run_key)][0] += t; by_out[(r['agent'], run_key)][1] += m
@@ -62,6 +63,9 @@ def summary(root, days):
         outs = [v for k, v in by_out.items() if k[0] == ag]
         per = f', {t // len(outs)} tokens per output over {len(outs)} outputs' if outs else ''
         print(f'  {ag}: {t} tokens, {m:.1f} min, {n} steps{per}')
+        if by_step:
+            for (a2, st), (t2, m2, n2) in sorted(steps.items(), key=lambda x: -x[1][0]):
+                if a2 == ag: print(f'    {st}: {t2} tokens, {m2:.1f} min over {n2} times ({t2 // max(n2, 1)} tokens each)')
     return by_agent
 
 
@@ -88,10 +92,10 @@ if __name__ == '__main__':
     for k in ('agent', 'step', 'model'): s.add_argument('--' + k, required=True)
     s.add_argument('--tokens', type=int, required=True); s.add_argument('--minutes', type=float, required=True)
     s.add_argument('--output'); s.add_argument('--note')
-    sm = sub.add_parser('summary'); sm.add_argument('--days', type=int, default=0)
+    sm = sub.add_parser('summary'); sm.add_argument('--days', type=int, default=0); sm.add_argument('--by', choices=['step'])
     sub.add_parser('selftest')
     a = ap.parse_args()
     if a.cmd == 'add': add(ROOT, a)
-    elif a.cmd == 'summary': summary(ROOT, a.days)
+    elif a.cmd == 'summary': summary(ROOT, a.days, a.by == 'step')
     elif a.cmd == 'selftest': selftest()
     else: ap.print_help()

@@ -10,7 +10,7 @@ Your one output is the manager report. It becomes the owner's first read of the 
 Every claim is counted by a script and cites the line that says so; nothing is "probably fine". A quiet system gets a short report. What a stranger couldn't tell from the files, you don't say. Every row in ANSWER_KEY.md is part of this bar. GOOD_EXAMPLES.md shows outputs that met it: do more like those.
 
 ## 3. Material and tools, and go find more
-Material: No material folder: you read the whole Claude folder, read-only. Run these and paste each result line you use, verbatim: `python3 tools/session_check.py start`, `python3 tools/tasks.py missed`, `python3 tools/tasks.py check`, `python3 tools/loose_ends.py`, `python3 tools/promises.py`, `python3 tools/template_rollout.py`, `python3 tools/decision_wiring.py check`, `python3 tools/checker_agreement.py`, and `python3 tools/kit_check.py check agents/NAME` for each agent folder NAME. Then look for anything built but not wired in: a script in tools/ that no skill, LAUNCH.md, CLAUDE.md or RUNNING.md names.
+Material: agents/manager/runs/DATE/SCRIPTS.txt, made by LAUNCH step 0b: every check's output, the per-agent lines (last run, gate, three strikes) and the NOT WIRED lines. Read only that, and quote its lines word for word. Never run the checks yourself: the Marker judges your report against this same file.
 
 ## 4. Creative freedom
 You decide what goes first and what you leave out. Never: edit any file other than your report, re-run an agent, change a brief or Mark Scheme, or mark anything as working because a file says it should be.

@@ -87,6 +87,7 @@ tools/checker_agreement.py  rows your two Markers disagree on (unclear rows)
 method/SEVERAL.md       once several agents run: the ready-made manager, efficiency and strategy agents
 agents/_manager/, _efficiency/, _strategy/  ready-made agents that watch the others, switched on when you need them
 tools/template_rollout.py  every agent has every line of the template; change one, change them all
+tools/system_snapshot.py   every health check's output in one saved file: the material for the manager, efficiency and strategy agents
 extras/review-board/    optional: a phone-friendly page of cards for every decision waiting on you (needs artifacts that keep data)
 .claude/skills/         /start, /close, /agent and /voice
 ```
