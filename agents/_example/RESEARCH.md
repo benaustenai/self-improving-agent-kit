@@ -6,5 +6,5 @@ Refresh every 3 months: look for new exemplars.
 2. <...>
 3. <...>
 
-## Candidate answer-key rows (for the owner's OK)
+## Candidate Mark Scheme rows (for the owner's OK)
 - <row idea> · from <which example>

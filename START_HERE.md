@@ -27,7 +27,7 @@ Say this, in your own words, and keep it short:
 - Keep each chat to one job. Long chats drift: Claude starts forgetting what you agreed earlier in the same chat. When the job's done, close, and open a new chat next time.
 - Rules you just tell Claude get forgotten. Anything that can be checked by counting or matching (word limits, required fields, a format) gets turned into a small script instead. A script checks the same way every time and costs nothing to run.
 
-Words they'll hear from you later, in one line each, only if they ask: the **brief** is the agent's instructions; the **answer key** is the list every output is marked against; the **checker** marks each output against it; the **coach** suggests fixes; **known cases** are past outputs used to test the checker; **pre-flight** is a script that checks the agent's files before a run.
+Words they'll hear from you later, in one line each, only if they ask: the **brief** is the agent's instructions; the **Mark Scheme** is the list every output is marked against; the **Marker** marks each output against it; the **Teacher** suggests fixes; **known cases** are past outputs used to test the Marker; **pre-flight** is a script that checks the agent's files before a run.
 
 Then ask: "Does that make sense? Anything you'd like me to explain again?"
 
@@ -42,7 +42,7 @@ Ask these one at a time, and suggest they talk rather than type:
 1. "What's the bigger thing you're trying to get done? Not the task yet: the whole job, who it's for and what good looks like at the end."
 2. "Out of that, which one task repeats and has one kind of output? That's the one we'll build first. We draw a tight box round it; the rest can come later as more agents."
 3. "Show me one good example and one bad one, with a line on why. No good one yet is fine: its first run becomes your good one once you're happy with it."
-4. "Who should check each output to start with? Some jobs Claude can check against a list. Some, like whether scraped data is right, need you to look at first. You can be the checker; it moves to Claude once the list is good enough."
+4. "Who should check each output to start with? Some jobs Claude can check against a list. Some, like whether scraped data is right, need you to look at first. You can be the Marker; it moves to Claude once the list is good enough."
 
 After each answer, write it into `answers/A_YYYY-MM-DD.md` (today's date) word for word. Once all four are in, fill the project section at the top of `CLAUDE.md` and suggest a short name for the agent (for example `price-report`); their OK makes its folder `agents/<name>/`.
 
@@ -51,7 +51,7 @@ Tell them, in one line each:
 - "The first two or three runs will miss obvious things and ask some daft questions. That's normal. Every time you say what's wrong, it becomes a check, and that mistake doesn't come back."
 - "From here I'll ask for anything else only when we need it, one step at a time, and say why."
 
-Then follow the build in `.claude/skills/agent/SKILL.md` (which follows `method/METHOD.md`). Don't try to finish it in this chat: stop once they've OK'd the brief, and close. The answer key, checker and first run are the next chat. Tell them that before you start, so stopping doesn't feel like it broke.
+Then follow the build in `.claude/skills/agent/SKILL.md` (which follows `method/METHOD.md`). Don't try to finish it in this chat: stop once they've OK'd the brief, and close. The Mark Scheme, Marker and first run are the next chat. Tell them that before you start, so stopping doesn't feel like it broke.
 
 ## 7. First close
 When this first chat ends (once the brief is OK'd, or sooner if they need to stop), do the close (`.claude/skills/close/SKILL.md`) so the next chat starts where this one stopped. Show them the top of `WHERE_WE_LEFT_OFF.md` so they can see what it saved.

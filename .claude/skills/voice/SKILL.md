@@ -33,7 +33,7 @@ Write one short paragraph on a topic they choose, using only VOICE.md. They read
 A voice file nobody checks doesn't change anything, so finish by wiring it:
 - every agent that writes in their name lists `voice/VOICE.md` in its brief;
 - the never-say list runs as a check on every draft before the owner sees it (put any example phrase you mean to quote in quotation marks, so the check knows it's an example);
-- the agent that writes in this voice owns the file: its coach proposes an edit from every tone correction, the owner says yes or no, and it never edits the file itself.
+- the agent that writes in this voice owns the file: its Teacher proposes an edit from every tone correction, the owner says yes or no, and it never edits the file itself.
 
 ## Keeping it alive
-Every time they correct an agent's tone ("that's not me", "too polished"), the owning agent's coach turns it into a proposed VOICE.md edit, dated, in their words. The file gets better every time they catch something, the same way the rest of the kit does.
+Every time they correct an agent's tone ("that's not me", "too polished"), the owning agent's Teacher turns it into a proposed VOICE.md edit, dated, in their words. The file gets better every time they catch something, the same way the rest of the kit does.

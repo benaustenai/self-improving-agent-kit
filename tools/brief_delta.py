@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""brief_delta.py: a coach changes a brief by small edits, never a rewrite.
-A coach changes a brief by SMALL EDITS, never a rewrite: whole rewrites slowly lose detail ('context collapse',
-Agentic Context Engineering, ICLR 2026). Every live line the candidate drops or changes must be quoted in the coach's NOTE
+"""brief_delta.py: a Teacher changes a brief by small edits, never a rewrite.
+A Teacher changes a brief by SMALL EDITS, never a rewrite: whole rewrites slowly lose detail ('context collapse',
+Agentic Context Engineering, ICLR 2026). Every live line the candidate drops or changes must be quoted in the Teacher's NOTE
 under 'Removes:' or 'Changes:' (first 40 characters of the old line are enough); additions are free.
   brief_delta.py check <live GENERATOR.md> <candidate.md> <NOTE.md>    # exit 1 + list on any silent loss
   brief_delta.py selftest"""

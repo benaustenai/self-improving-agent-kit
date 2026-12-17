@@ -1,4 +1,4 @@
-# <agent name>: answer key (what a good output gets right)
+# <agent name>: Mark Scheme (what a good output gets right)
 Checkable from the output alone. Layers: 0 strategy (never traded away) → 1 your rows → 2 research rows. In a clash, the lower number wins.
 
 | id | situation | pass when | how to check | layer | source |

@@ -1,5 +1,5 @@
-# <agent name>: the coach
-Run after any checker FAIL or any correction from the owner. Read: GENERATOR.md (live), every VERDICT.md since the last brief version, and the owner's corrections in LESSONS.md and answers/. Never read or touch ANSWER_KEY.md, KNOWN_CASES.md or VERIFIER.md (a row you think is wrong goes in your NOTE as a question).
+# <agent name>: the Teacher
+Run after any Marker FAIL or any correction from the owner. Read: GENERATOR.md (live), every VERDICT.md since the last brief version, and the owner's corrections in LESSONS.md and answers/. Never read or touch ANSWER_KEY.md, KNOWN_CASES.md or VERIFIER.md (a row you think is wrong goes in your NOTE as a question).
 
 Write two files in versions/candidates/:
 - `GENERATOR_candidate_<date>.md`: the live brief plus SMALL edits, never a rewrite.

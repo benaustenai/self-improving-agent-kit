@@ -1,5 +1,5 @@
-# <agent name>: known cases (NEVER shown to the doer or the checker)
-Each case: the output (path), your verdict, and what the checker must PASS and FAIL, written BEFORE the checker runs.
+# <agent name>: known cases (NEVER shown to the Student or the Marker)
+Each case: the output (path), your verdict, and what the Marker must PASS and FAIL, written BEFORE the Marker runs.
 
 | case | output | your verdict | must PASS | must FAIL |
 |---|---|---|---|---|

@@ -30,7 +30,7 @@ That's all you have to do to start. Everything else, Claude asks for later, one 
 | a 15-minute voice grill (`/voice`) on how you talk | before the first run, only if the agent writes as you | tools that strip out AI-sounding phrases can't make it sound like you; only your voice file does |
 | a pick from a short list of people worth studying (or your own) | before it writes the brief | it learns from people doing the job well, not from guesses; it'll ask once to read those few web pages |
 | an OK on its brief | before the first run | so it does the job you meant |
-| an OK on its answer key, one row at a time | before the first run | that list is what every output gets marked against |
+| an OK on its Mark Scheme (the answer key: what every output is marked against), one row at a time | before the first run | that list is what every output gets marked against |
 | a yes or no on a suggested fix | after any run that missed | you stay in charge of what it learns |
 
 Pre-flight checks run by themselves; you only hear about them if one blocks a run.
@@ -41,9 +41,10 @@ Open a new chat with your Claude folder and type `/start` (or, if that command i
 Expect the first two or three runs to miss obvious things. That's the point: every miss you point out becomes a check, and it doesn't come back.
 
 ## How the loop works
-1. **A doer** with a tight brief does one narrow job.
-2. **A checker**, fresh and read-only, marks the output against a written list of what good looks like. For some jobs that's you at first.
-3. **A coach** turns every miss into a small, reviewable change to the brief.
+It borrows a school's names, because the rule is the same: never let a pupil mark their own homework.
+1. **The Student** (the doer) has a tight brief and does one narrow job.
+2. **The Marker** (the checker), fresh and read-only, marks the output against the **Mark Scheme** (the answer key): a written list of what good looks like. For some jobs that's you at first.
+3. **The Teacher** (the coach) turns every miss into a small, reviewable change to the brief.
 4. **You** say yes or no. Every mistake you catch once becomes a check that catches it next time.
 
 This kit is the set-up from a working system that runs a real business's content, video and reporting agents. Everything specific to that business has been stripped out; what's left is the frame.
@@ -56,22 +57,22 @@ WHERE_WE_LEFT_OFF.md    the handover, so every session starts where the last one
 WHERE_WE_LEFT_OFF_ARCHIVE.md  older handover records (made by the close when the handover gets long)
 READY_QUEUE.md          approved jobs in doing order
 answers/                everything you've said, word for word, so nothing gets asked twice
-method/METHOD.md        the method: words, set-up stages, the 7-part brief, the answer key, checker, coach
+method/METHOD.md        the method: words, set-up stages, the 7-part brief, the Mark Scheme, Marker, Teacher
 method/RECOMMENDED.md   people worth studying, by job, offered when it's time to research
 voice/VOICE.md          how you talk, for any agent that writes in your name (built by the /voice grill)
 voice/STARTER_NEVER.md  an optional starter never-say list of generic AI tells
 agents/_example/        one agent, every file, ready to fill in
 tools/kit_check.py      pre-flight and gate: an agent won't run on files nobody checked
-tools/brief_delta.py    makes the coach change the brief by small edits, never a rewrite
+tools/brief_delta.py    makes the Teacher change the brief by small edits, never a rewrite
 .claude/skills/         /start, /close, /agent and /voice
 ```
 
 ## The rules that make it work
-- **One agent, one kind of output.** The moment it does two jobs, the checker can't tell what good looks like.
-- **The checker never sees the doer's notes** and never edits anything. Fresh eyes every time.
+- **One agent, one kind of output.** The moment it does two jobs, the Marker can't tell what good looks like.
+- **The Marker never sees the Student's notes** and never edits anything. Fresh eyes every time.
 - **Rules you can count become scripts.** Claude forgets rules you tell it; a script checks the same way every time and costs nothing. Fetching, counting and link-checking are scripts too. Scripts gather, AI judges.
 - **Show it good examples.** Up to 10 outputs you liked, each with why. "More like this" teaches faster than rules.
-- **Small edits only.** Rewritten briefs quietly lose detail; the coach edits, and `brief_delta.py` refuses a silent loss.
+- **Small edits only.** Rewritten briefs quietly lose detail; the Teacher edits, and `brief_delta.py` refuses a silent loss.
 - **Measures are tripwires, not targets.** Count fails per run and how often you correct it, and watch them fall.
 
 ## Questions

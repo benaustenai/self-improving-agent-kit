@@ -9,6 +9,6 @@ At the research step, show this list first: "these are the people we'd recommend
 ## Video (talk-to-camera explainers)
 - The owner's three picks, once named. (Video pages rarely show scripts to a page reader: read the transcripts in a browser, asked for in one go.)
 
-## Checking AI work (answer keys, checkers, evals)
+## Checking AI work (Mark Schemes, Markers, evals)
 - Hamel Husain, [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/): how to build domain-specific evaluation, with a real case study.
 - Hamel Husain and Shreya Shankar, [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/): when to use code checks, human review or an AI judge, and how to trust a judge.

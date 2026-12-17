@@ -38,11 +38,11 @@ def checks(d):
     row('key ids unique', len(ids) == len(set(ids)) and len(ids) >= 2, f'{len(ids)} rows, ids {ids}')
     kc = read(d, 'KNOWN_CASES.md') or ''
     good = re.findall(r'^\|\s*G\d+\s*\|', kc, re.M); bad = re.findall(r'^\|\s*B\d+\s*\|', kc, re.M)
-    row('known cases', bool(good) and bool(bad), f'{len(good)} good, {len(bad)} bad (need 1+ of each, expectations written before the checker runs)')
+    row('known cases', bool(good) and bool(bad), f'{len(good)} good, {len(bad)} bad (need 1+ of each, expectations written before the Marker runs)')
     v = read(d, 'VERIFIER.md') or ''
-    row('checker contract', 'FAILS:' in v and 'NEEDS YOU:' in v and 'read-only' in v.lower(), 'line 1 FAILS:, line 2 NEEDS YOU:, read-only')
+    row('Marker contract', 'FAILS:' in v and 'NEEDS YOU:' in v and 'read-only' in v.lower(), 'line 1 FAILS:, line 2 NEEDS YOU:, read-only')
     c = read(d, 'COACH.md') or ''
-    row('coach small edits', 'brief_delta' in c and 'STRIKE THREE' in c.upper(), 'brief_delta.py check + three strikes')
+    row('Teacher small edits', 'brief_delta' in c and 'STRIKE THREE' in c.upper(), 'brief_delta.py check + three strikes')
     ge = read(d, 'GOOD_EXAMPLES.md') or ''
     n = len(re.findall(r'^\d+\.\s', ge, re.M))
     row('good examples cap', n <= 10, f'{n} shown examples (cap 10)')
