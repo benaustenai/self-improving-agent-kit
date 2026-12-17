@@ -72,7 +72,7 @@ The Student never reads KNOWN_CASES, VERIFIER or COACH.
 - Read-only. It writes one file, `VERDICT.md`. Line 1 `FAILS: <row ids>` or `FAILS: none`; line 2 `NEEDS YOU: none` or the items.
 - Per row: PASS / FAIL / N/A / CAN'T TELL, with where in the output and why. Never a guess.
 - Script checks run first; a script FAIL is a FAIL. A writing agent's draft always gets `python3 tools/never_say.py check <draft>` (the never-say list in `voice/VOICE.md`).
-- Where a verdict decides something you'll see, run two Markers; a row fails if either says so (a small change takes one: see "Size the run to the change").
+- Where a verdict decides something you'll see, run two Markers (a small change takes one: see "Size the run to the change"). A row both mark FAIL fails. A row only one marks FAIL goes to one more fresh Marker, who isn't told who said what; its mark decides that row.
 - Re-prove the Marker whenever the Mark Scheme or VERIFIER changes.
 
 ## The Teacher (COACH.md)
