@@ -6,6 +6,7 @@ description: Build, run or change an agent on the self-improving method (Student
 `method/METHOD.md` is the source of truth; read the section you need.
 
 ## Build (method "Setting up an agent", in order)
+A second or later agent: ask START_HERE step 5's questions about the new job (job and task, a good and a bad example, who checks), note the answers in `answers/`, then carry on below. Its own folder, its own name; nothing from START_HERE's other steps.
 The owner has given three things (job and task, one good and one bad example, who checks each output to start with). Ask for nothing else up front. Do the stages in order and ask for each owner step only when you reach it, one at a time, with a one-line reason ("so it sounds like you", "so it learns from people doing this well"):
 - Copy `agents/_example/` to `agents/<name>/` (or `agents/_writing_starter/` when the job is writing in a voice and they said yes to the starter; walk its W rows one at a time, keep / change / delete) (the name they OK'd in the first chat); save their examples as known cases (a missing good one becomes `pending trial`).
 - Writes in a voice (the owner's or their business's: posts, emails, product descriptions) and `voice/VOICE.md` still has `<...>` gaps: run the `/voice` grill first, no tools. That grill is a chat's worth on its own: in the first chat, stop and close once they OK VOICE.md; research and the brief come next chat.

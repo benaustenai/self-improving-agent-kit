@@ -10,6 +10,7 @@ Verdict files: two Markers on one output write VERDICT_1.md and VERDICT_2.md in 
 
     python3 tools/checker_agreement.py [agents/<agent>]   per row: times marked by both, times they differed, rate
     python3 tools/checker_agreement.py selftest
+Only PASS against FAIL counts as a disagreement; N/A and CAN'T TELL are left out.
 A row that differs in 2+ runs and a third or more of the time is flagged UNCLEAR.
 """
 import glob, os, re, sys, tempfile
@@ -30,7 +31,7 @@ def agreement(agent_dir):
         if not os.path.exists(v2): continue
         a, b = marks(v1), marks(v2)
         for r in set(a) & set(b):
-            if 'N/A' in (a[r], b[r]): continue
+            if not {a[r], b[r]} <= {'PASS', 'FAIL'}: continue   # N/A and CAN'T TELL aren't a disagreement about the row
             both[r] += 1; diff[r] += a[r] != b[r]
     return [(r, both[r], diff[r]) for r in sorted(both, key=lambda r: (-diff[r], r))]
 

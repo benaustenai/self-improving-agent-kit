@@ -3,7 +3,7 @@ One private page, phone first, one column of cards under a small filter bar, lig
 
 ## Data (the artifact's database)
 - `findings/<id>`: one card. Fields: `what` (one line: what is being asked), `where` (agent or file it's about), `why` (why now), `yes` (what yes changes), `no` (what no changes), `confidence` (high / medium / low, and what it costs if wrong), `tier` (`must` / `worth` / `check`), `level` (`OPEN`, or `CLOSED` once handled: closed cards are hidden), `source` (the file it came from), `ask` (optional: `{question, choices: [..]}` for a question with set answers instead of Approve/Reject).
-- `decisions/<same id>`: written by the page when the owner acts. Fields: `decision` (`approve` / `reject` / `suggest` / `answer`), `answer`, `note`, `at` (ISO time).
+- `decisions/<same id>`: written by the page when the owner acts. "Suggest for me" saves `decision: suggest`: not an answer, a request for options. Fields: `decision` (`approve` / `reject` / `suggest` / `answer`), `answer`, `note`, `at` (ISO time).
 
 ## The page
 - Header: title, one line saying what the buttons do, a count of undecided / approved / rejected / suggest.

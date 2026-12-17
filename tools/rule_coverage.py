@@ -34,6 +34,7 @@ def coverage(agent_dir):
     if not os.path.exists(p): return [], 0, 0
     flags, scripted, rs = [], 0, rows(p)
     for c in rs:
+        if len(c) > 4 and c[4].strip() == '0': continue   # layer 0 (safety) rows are judged, never scripted away
         if SCRIPTED.search(c[3]): scripted += 1; continue
         if COUNTABLE.search(c[1] + ' ' + c[2]):
             flags.append(f'SCRIPT? {os.path.basename(agent_dir)} {c[0]}: "{c[2][:90]}" is checked by eye ("{c[3][:50]}") but looks countable')

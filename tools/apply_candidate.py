@@ -20,7 +20,7 @@ def apply(agent_dir, cand, note):
     r = subprocess.run([sys.executable, os.path.join(HERE, 'brief_delta.py'), 'check', live, cand, note], capture_output=True, text=True)
     if r.returncode != 0: return 1, 'REFUSED: brief_delta found lines dropped without a note:\n' + r.stdout.strip()[-600:]
     nt = open(note, encoding='utf-8').read()
-    if not re.search(r'^(OWNER SAID:|ADD-ONLY)', nt, re.M):
+    if not re.search(r'^(OWNER SAID:|ADD-ONLY|TIER [12]\b)', nt, re.M):
         return 1, 'REFUSED: the NOTE has no "OWNER SAID:" line (their yes, word for word) and is not marked ADD-ONLY'
     vdir = os.path.join(agent_dir, 'versions'); os.makedirs(vdir, exist_ok=True)
     n = 1

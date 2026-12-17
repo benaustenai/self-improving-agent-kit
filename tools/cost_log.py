@@ -55,7 +55,8 @@ def summary(root, days):
         if r['date'] < since: continue
         t, m = int(r['tokens'] or 0), float(r['minutes'] or 0)
         by_agent[r['agent']][0] += t; by_agent[r['agent']][1] += m; by_agent[r['agent']][2] += 1
-        if r['output']: by_out[(r['agent'], r['output'])][0] += t; by_out[(r['agent'], r['output'])][1] += m
+        run_key = os.path.dirname(r['output']) or r['output']   # every step of one run counts toward that run's output
+        if r['output']: by_out[(r['agent'], run_key)][0] += t; by_out[(r['agent'], run_key)][1] += m
     print(f'COSTS{" last %d days" % days if days else ""} (counted from runs/COSTS.csv)')
     for ag, (t, m, n) in sorted(by_agent.items(), key=lambda x: -x[1][0]):
         outs = [v for k, v in by_out.items() if k[0] == ag]

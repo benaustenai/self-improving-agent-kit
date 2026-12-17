@@ -14,7 +14,9 @@ runs/TASKS.csv, one row per scheduled task (Claude makes the row the day the tas
 
     python3 tools/tasks.py missed      FIRE LATE (missed: run it now), SOON (next run under 2 h away: let it), DUE (under
                                        45 min late: may still be running); exit 2 if any FIRE LATE
-    python3 tools/tasks.py batch       the morning batch: every report since the last batch, NEEDS YOU lines first
+    python3 tools/tasks.py batch       the morning batch: every report not yet marked seen, the ones that need you first,
+                                       oldest first within each (the first ever batch looks back 7 days only)
+    python3 tools/tasks.py seen        mark everything in the batch as seen: run it once the owner has had the batch
     python3 tools/tasks.py check       every row is complete, its agent exists, its newest report starts with NEEDS YOU:
     python3 tools/tasks.py selftest
 """
@@ -68,9 +70,9 @@ def missed(root, now=None):
     return out
 
 
-def batch(root):
+def batch(root, mark=False):
     stamp = os.path.join(root, 'runs', '.last_batch')
-    since = float(open(stamp).read().strip() or 0) if os.path.exists(stamp) else 0
+    since = float(open(stamp).read().strip() or 0) if os.path.exists(stamp) else (dt.datetime.now() - dt.timedelta(days=7)).timestamp()
     needs, quiet, newest_seen = [], [], since
     for r in rows(root):
         for f in sorted(glob.glob(os.path.join(root, r['reports']), recursive=True), key=os.path.getmtime):
@@ -79,7 +81,7 @@ def batch(root):
             first = (open(f, encoding='utf-8').readline().strip() or '(empty report)')
             line = f"{r['name']}: {first}  ({os.path.relpath(f, root)})"
             (quiet if first == 'NEEDS YOU: none' else needs).append(line)
-    os.makedirs(os.path.dirname(stamp), exist_ok=True); open(stamp, 'w').write(str(newest_seen))
+    if mark: os.makedirs(os.path.dirname(stamp), exist_ok=True); open(stamp, 'w').write(str(newest_seen))
     return needs, quiet
 
 
@@ -106,8 +108,10 @@ def selftest():
     rep = os.path.join(d, 'agents', 'rep', 'runs', 'r1', 'OUT.md'); open(rep, 'w').write('NEEDS YOU: pick a headline\nbody\n')
     ts = dt.datetime(2027, 1, 4, 8, 40).timestamp(); os.utime(rep, (ts, ts))
     assert missed(d, mon) == [], missed(d, mon)
+    open(os.path.join(d, 'runs', '.last_batch'), 'w').write('0')
     n, q = batch(d); assert len(n) == 1 and 'pick a headline' in n[0]
-    assert batch(d) == ([], []), 'a report showed twice'
+    assert batch(d)[0] == n, 'reading the batch marked it seen'
+    batch(d, mark=True); assert batch(d) == ([], []), 'a report showed again after seen'
     assert check(d) == []
     open(os.path.join(d, 'runs', 'TASKS.csv'), 'a').write('bad,nobody,fortnightly,9,x\n'); assert len(check(d)) == 2
     print('TASKS SELFTEST OK')
@@ -124,6 +128,8 @@ if __name__ == '__main__':
         for x in n: print(x)
         if q: print(f'{len(q)} more report(s) need nothing from you: ' + '; '.join(x.split(':')[0] for x in q))
         if not n and not q: print('BATCH: nothing new since the last batch')
+    elif a[:1] == ['seen']:
+        n, q = batch(ROOT, mark=True); print(f'SEEN: {len(n) + len(q)} report(s) marked seen')
     elif a[:1] == ['check']:
         out = check(ROOT)
         for x in out: print(x)

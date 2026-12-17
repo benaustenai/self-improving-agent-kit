@@ -44,7 +44,9 @@ def start(root):
     for a in agents(root):
         if os.path.exists(os.path.join(root, 'agents', a, 'PREFLIGHT_STAMP.json')):
             code, txt = tool(root, 'kit_check.py', 'gate', os.path.join('agents', a))
-            if code: out.append(f'GATE CLOSED {a}: files changed since its last check; run kit_check.py check agents/{a}')
+            if code:
+                why = next((l for l in txt.splitlines() if 'GATE CLOSED' in l), txt.splitlines()[-1] if txt else '')
+                out.append(f'GATE CLOSED {a}: {why.replace("GATE CLOSED:", "").strip()[:200]}')
     sys.path.insert(0, HERE); import kit_check
     for a in agents(root):
         unfed = kit_check.unfed_corrections(os.path.join(root, 'agents', a))

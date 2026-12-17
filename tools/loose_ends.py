@@ -8,9 +8,10 @@ in one place. Past the cap (20), finish loose ends before starting anything new:
 
 What it counts (one KIND per line of the table; add your own kinds there):
   suggestion   a Teacher NOTE in versions/candidates/ with no OWNER SAID line, older than 2 days
+  answered     a NOTE the owner answered that's still in versions/candidates/ (never applied or moved to rejected/)
   correction   a CORRECTION line in an agent's LESSONS.md not fed back yet (no FED:)
   queue        a READY_QUEUE.md row agreed more than 3 days ago
-  needs-you    a report whose first line asks you something, older than 2 days, with no answers/ file written since
+  needs-you    a report whose first line asks you something, older than 2 days, and no answers/ line names its path
   promise      a promise in answers/PROMISES.csv past its date and still not true
 
     python3 tools/loose_ends.py [--cap 20]   one line per loose end, oldest first, then a TOTAL line; exit 1 over the cap
@@ -33,8 +34,11 @@ def run(root, *a):
 def collect(root):
     out = []
     for p in glob.glob(os.path.join(root, 'agents', '[!_]*', 'versions', 'candidates', 'NOTE_*.md')):
-        if 'OWNER SAID' not in open(p, encoding='utf-8').read() and age(p) > 2:
+        t = open(p, encoding='utf-8').read()
+        if 'OWNER SAID' not in t and age(p) > 2:
             out.append((age(p), f'suggestion  {os.path.relpath(p, root)}: waiting {age(p):.0f} days for a yes or no'))
+        elif 'OWNER SAID' in t:   # answered but still in candidates/: a yes not applied, or a no not moved to rejected/
+            out.append((age(p), f'answered    {os.path.relpath(p, root)}: the owner answered; apply it (tools/apply_candidate.py) or move it to rejected/'))
     for p in glob.glob(os.path.join(root, 'agents', '[!_]*', 'LESSONS.md')):
         for l in open(p, encoding='utf-8'):
             if re.match(r'^\s*-?\s*CORRECTION\b', l) and 'FED:' not in l:
@@ -42,11 +46,11 @@ def collect(root):
     for l in run(root, 'queue_check.py', 'stale').splitlines():
         if l.startswith('STALE'):
             m = re.search(r'(\d+) days', l); out.append((int(m.group(1)) if m else 99, 'queue       ' + l[6:]))
-    answers = glob.glob(os.path.join(root, 'answers', 'A_*.md'))
-    last_answer = max((os.path.getmtime(a) for a in answers), default=0)
+    said = '\n'.join(open(a, encoding='utf-8').read() for a in glob.glob(os.path.join(root, 'answers', 'A_*.md')))
     for p in glob.glob(os.path.join(root, 'agents', '[!_]*', 'runs', '**', '*.md'), recursive=True):
-        first = open(p, encoding='utf-8').readline().strip()
-        if first.startswith('NEEDS YOU:') and first != 'NEEDS YOU: none' and age(p) > 2 and os.path.getmtime(p) > last_answer:
+        first = open(p, encoding='utf-8').readline().strip(); rel = os.path.relpath(p, root)
+        # answered = the owner's answer names this report's path (board.py answers and the start write it that way)
+        if first.startswith('NEEDS YOU:') and first != 'NEEDS YOU: none' and age(p) > 2 and rel not in said:
             out.append((age(p), f'needs-you   {os.path.relpath(p, root)}: {first[:80]}'))
     for l in run(root, 'promises.py').splitlines():
         if l.startswith('BROKEN'): out.append((99, 'promise     ' + l[7:]))

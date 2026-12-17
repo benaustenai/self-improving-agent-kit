@@ -8,11 +8,11 @@ A Claude plan with artifacts that can keep data (Claude publishes the board as a
 
 ## Setting it up (one chat, about ten minutes)
 Say: `Read extras/review-board/README.md and set up my review board.` Claude then:
-1. Builds the page from `SPEC.md` as an artifact that keeps data, private to you, and writes its link into `CLAUDE.md` (routing table, "review board" row) so every start can open it.
+1. Builds the page from `SPEC.md` as an artifact that keeps data, private to you, and adds this row to `CLAUDE.md`'s routing table so every start uses it: `| review board | <the board's link>: open it at every start and do the "Every start" steps in extras/review-board/README.md |`.
 2. Runs `python3 extras/review-board/board.py cards` and writes the cards it prints to the board's `findings` collection.
 3. Tells you the link. Pin it in your sidebar.
 
 ## Every start, once it's set up
 1. `python3 extras/review-board/board.py cards` → write any new cards to the board.
 2. Read the board's `decisions`, save them to `runs/board/DECISIONS_<date>.json`, then `python3 extras/review-board/board.py answers runs/board/DECISIONS_<date>.json`: your answers go into `answers/A_<date>.md` word for word and onto each Teacher NOTE as `OWNER SAID`, so `apply_candidate.py`, `tiers.py` and `record.py` see them.
-3. Close each answered card on the board (level `CLOSED`), so it's never read twice.
+3. Close each card `answers` printed a CLOSE line for (level `CLOSED`), so it's never read twice. A SUGGEST line means you pressed "Suggest for me": Claude brings two or three options in chat (or as a new card) and that card stays open.
