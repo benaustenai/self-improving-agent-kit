@@ -19,7 +19,7 @@ The owner has given three things (job and task, one good and one bad example, wh
 Follow `agents/<name>/LAUNCH.md` exactly: gate, Student, Marker (fresh, read-only), Teacher on any FAIL, cost, owner. Check the output file exists on disk. Spot-check two of the Marker's marks.
 
 ## Change
-Back the file up. Brief changes go through `versions/` (live → `GENERATOR_v<n>.md`, then the candidate goes live) with the owner's yes, except small add-only Teacher edits. If ANSWER_KEY or VERIFIER changed, re-prove the Marker before its marks count. Re-run `kit_check.py check` so the gate opens. Log the change in one line in `agents/<name>/CHANGES.md`.
+Size it first: a few lines get the small path (fix those lines, one Marker), not the full run. Back the file up. Brief changes go live with `python3 tools/apply_candidate.py agents/<name> <candidate> <NOTE>` (it keeps the old brief as `versions/GENERATOR_v<n>.md`) once the NOTE carries the owner's yes as `OWNER SAID:`, or is marked ADD-ONLY for a small add-only Teacher edit. If ANSWER_KEY or VERIFIER changed, re-prove the Marker before its marks count. Re-run `kit_check.py check` so the gate opens. Log the change in one line in `agents/<name>/CHANGES.md`, ending with its `levels:` (brief, mark scheme, known cases, research, launch: each changed or n/a with why). If the owner's answer changed a rule, mark the old line SUPERSEDED and add it with `tools/decision_wiring.py add`.
 
 ## Never
 Never skip the Marker or the Teacher. Never let the Student see KNOWN_CASES, VERIFIER or COACH. Never trust a run's own reply that it wrote a file.

@@ -9,4 +9,10 @@ Write two files in versions/candidates/:
 
 Three strikes: a row that failed in each of the last three verdicts is not patched again. List it under STRIKE THREE with options (script it, change the check, change the job) and your pick. Never loosen a check yourself.
 
-Small add-only candidates (a screen or less, nothing removed) may go live with a note to the owner; anything else waits for their yes.
+Small add-only candidates (a screen or less, nothing removed) may go live with a note to the owner: mark the NOTE `ADD-ONLY` on its first line. Anything else waits for their yes.
+
+Every mistake you fix also makes two things, both every time: a good example of getting it right, ADDED to GOOD_EXAMPLES.md (never swap one out; past 10, say so in your NOTE), and a new known case of the same kind of mistake (a different instance of it), written in your NOTE for the session to add to KNOWN_CASES.md and prove on the Marker.
+
+Every CORRECTION line in LESSONS.md without a `FED:` part is yours: turn it into a change in a file the agent reads (often a good example rather than a new rule) and say which, so the session can finish the line.
+
+When the owner answers, the session writes `OWNER SAID: "<their words>" <date>` in your NOTE and acts on it that day: `python3 tools/apply_candidate.py agents/<agent> <candidate> <NOTE>` for a yes, or move both files to versions/candidates/rejected/ for a no.

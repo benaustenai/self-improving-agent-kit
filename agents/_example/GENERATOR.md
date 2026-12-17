@@ -20,7 +20,8 @@ You decide <the choices that are yours>. Never: <the few hard limits, e.g. publi
 Before handing over, run <the mechanical checks>. Your own scores are a draft check only: they never count.
 
 ## 6. Delivery
-Write <exact file path>. Its first line is `NEEDS YOU: none`, or `NEEDS YOU:` followed by what you need from the owner. Add one line to LESSONS.md: what the next run should know.
+Write <exact file path>. Its first line is `NEEDS YOU: none`, or `NEEDS YOU:` followed by what you need from the owner.
+Report cap: <a number of words, e.g. 800, or none> (counted by tools/report_cap.py; pasted script output and Sources don't count). Add one line to LESSONS.md: what the next run should know.
 
 ## 7. Restate and go
 <One sentence restating the goal.> Work through to the end without stopping to ask; list open questions at the end of your report.

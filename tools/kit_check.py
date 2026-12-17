@@ -45,7 +45,8 @@ def checks(d):
     row('Teacher small edits', 'brief_delta' in c and 'STRIKE THREE' in c.upper(), 'brief_delta.py check + three strikes')
     ge = read(d, 'GOOD_EXAMPLES.md') or ''
     n = len(re.findall(r'^\d+\.\s', ge, re.M))
-    row('good examples cap', n <= 10, f'{n} shown examples (cap 10)')
+    row('good examples bank', True, f'{n} examples' + (' (over 10: tell the owner; never remove one to make room)' if n > 10 else ''))
+    for name, ok, detail in later_checks(d): row(name, ok, detail)
     la = read(d, 'LAUNCH.md') or ''
     row('launch gate first', 'kit_check.py gate' in la.split('\n', 3)[1] if la.count('\n') >= 1 else False, 'STEP 0 is the gate')
     r = read(d, 'RESEARCH.md') or ''
@@ -59,6 +60,58 @@ def checks(d):
         row('voice file live', v is not None and not DRAFT.search(v), 'voice/VOICE.md missing' if v is None else ('voice/VOICE.md still DRAFT: run the voice interview' if DRAFT.search(v) else 'voice/VOICE.md is live'))
     left = sorted({m for f in CONTENT for m in PLACEHOLDER.findall(read(d, f) or '')})
     row('no placeholders left', not left, f'unfilled: {left[:6]}' if left else 'every <...> filled')
+    return out
+
+
+LEVELS = ['brief', 'mark scheme', 'known cases', 'research', 'launch']
+LEVELS_FROM = '2026-12-18'   # CHANGES.md lines dated from the day this rule reached the kit
+FED = re.compile(r'FED:\s*(none,\s*(?P<why>.{20,})|(?P<file>\S+)\s+"(?P<words>[^"]+)")')
+
+
+def levels_problems(line):
+    m = re.search(r'levels:\s*(.+)$', line, re.I)
+    if not m: return ['no "levels:" part']
+    parts = {}
+    for chunk in m.group(1).split(';'):
+        c = chunk.strip().lower()
+        for lv in LEVELS:
+            if c.startswith(lv): parts[lv] = c[len(lv):].strip(' :')
+    probs = []
+    for lv in LEVELS:
+        v = parts.get(lv)
+        if v is None: probs.append(f'"{lv}" not named'); continue
+        if v.startswith('changed'): continue
+        mm = re.match(r'n/?a\b[:\s,-]*(.*)', v)
+        if not mm or len(mm.group(1).split()) < 3: probs.append(f'"{lv}": write "changed" or "n/a: <why, 3+ words>"')
+    return probs
+
+
+def later_checks(d):
+    """Rules added 17 Dec 2026: every change looked at on every level; every correction fed back; no answered suggestion left waiting."""
+    out = []
+    ch = read(d, 'CHANGES.md') or ''
+    bad = []
+    for l in ch.splitlines():
+        m = re.match(r'^\s*-?\s*(\d{4}-\d{2}-\d{2})', l)
+        if m and m.group(1) >= LEVELS_FROM:
+            p = levels_problems(l)
+            if p: bad.append(f'{m.group(1)}: {"; ".join(p)}')
+    out.append(('changes on every level', not bad, '; '.join(bad[:3]) if bad else 'each change says what happened to the brief, Mark Scheme, known cases, research and launch'))
+    root = os.path.normpath(os.path.join(d, '..', '..'))
+    unfed = []
+    for l in (read(d, 'LESSONS.md') or '').splitlines():
+        if not re.match(r'^\s*-?\s*CORRECTION\b', l): continue
+        m = FED.search(l)
+        if not m: unfed.append(l.strip()[:70]); continue
+        if m.group('file'):
+            f = m.group('file')
+            txt = next((open(p, encoding='utf-8').read() for p in (os.path.join(d, f), os.path.join(root, f)) if os.path.isfile(p)), '')
+            if m.group('words') not in txt: unfed.append(f'{l.strip()[:50]} (words not found in {f})')
+    out.append(('corrections fed back', not unfed, f'not fed yet: {unfed[:2]}' if unfed else 'every CORRECTION line names the file that now holds it'))
+    cd = os.path.join(d, 'versions', 'candidates')
+    answered = [f for f in (sorted(os.listdir(cd)) if os.path.isdir(cd) else []) if f.startswith('NOTE') and f.endswith('.md')
+                and re.search(r'^OWNER SAID:', open(os.path.join(cd, f), encoding='utf-8').read(), re.M)]
+    out.append(('no answered suggestion waiting', not answered, f'the owner already answered {answered}: apply it (tools/apply_candidate.py) or move it to versions/candidates/rejected/; never ask again' if answered else 'nothing the owner answered is still waiting'))
     return out
 
 
@@ -128,6 +181,20 @@ def selftest():
         k = open(os.path.join(d, 'ANSWER_KEY.md')).read()
         open(os.path.join(d, 'ANSWER_KEY.md'), 'w').write('\n'.join(l for l in k.splitlines() if 'content the agent read' not in l))
         r.append(('no security row FAILs', check(d, True) == 1))
+        open(os.path.join(d, 'ANSWER_KEY.md'), 'w').write(k); check(d, True)
+        cf = os.path.join(d, 'CHANGES.md'); keep_c = open(cf).read()
+        open(cf, 'a').write('\n2027-01-05 · GENERATOR.md · added a line · owner yes\n')
+        r.append(('a change with no levels FAILs', check(d, True) == 1))
+        open(cf, 'w').write(keep_c + '\n2027-01-05 · GENERATOR.md · added a line · owner yes · levels: brief changed; mark scheme n/a: no new row needed; known cases n/a: nothing new to catch; research n/a: same area as before; launch n/a: same steps as before\n')
+        r.append(('a change with every level PASSes', check(d, True) == 0))
+        lf = os.path.join(d, 'LESSONS.md'); keep_l = open(lf).read()
+        open(lf, 'a').write('\nCORRECTION 2027-01-05: "too long" (owner)\n')
+        r.append(('a correction not fed back FAILs', check(d, True) == 1))
+        open(lf, 'w').write(keep_l + '\nCORRECTION 2027-01-05: "too long" (owner) · FED: GENERATOR.md "new rule"\n')
+        r.append(('a correction fed into the brief PASSes', check(d, True) == 0))
+        cd = os.path.join(d, 'versions', 'candidates'); os.makedirs(cd, exist_ok=True)
+        open(os.path.join(cd, 'NOTE_2027-01-05.md'), 'w').write('Changes: x\nOWNER SAID: "yes" 2027-01-05\n')
+        r.append(('an answered suggestion left waiting FAILs', check(d, True) == 1))
         for name, ok in r: print(('  ok   ' if ok else '  BAD  ') + name)
         ok = all(v for _, v in r); print('KIT_CHECK SELFTEST', 'OK' if ok else 'FAILED'); return 0 if ok else 1
     finally:

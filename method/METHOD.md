@@ -23,7 +23,7 @@ The method borrows a school's names, because the rule is the same as in a classr
 - **Brief** (`GENERATOR.md`): what the agent does, always in the 7 parts below.
 - **Mark Scheme** (`ANSWER_KEY.md`, the answer key): what a good output gets right, one checkable row each. It grows by one row for every mistake.
 - **Known cases** (`KNOWN_CASES.md`): past outputs you have judged, good and bad, with what each should pass and fail. They prove the Marker works. Never shown to the Student or the Marker.
-- **Good examples** (`GOOD_EXAMPLES.md`): up to 10 outputs you liked, each with a line on why. These ARE shown to the Student: an agent learns faster from "more like this" than from rules alone.
+- **Good examples** (`GOOD_EXAMPLES.md`): outputs you liked, each with a line on why. These ARE shown to the Student: an agent learns faster from "more like this" than from rules alone. New ones are added; none is ever removed or swapped out to make room (a good example you drop can make the agent worse). Past 10, tell the owner rather than trimming.
 - **Marker** (`VERIFIER.md`, the checker): a fresh, read-only agent that marks one output against the Mark Scheme. Where Claude can't judge yet (is the scraped data right?), the Marker is you, marking against the same Mark Scheme; it moves to Claude once the Mark Scheme is good enough.
 - **Teacher** (`COACH.md`, the coach): a separate agent that suggests changes to the brief from the Marker's marks and your corrections.
 - **Lessons file** (`LESSONS.md`): the agent's own notes for its next run. Notes, never rules.
@@ -80,7 +80,11 @@ The Student never reads KNOWN_CASES, VERIFIER or COACH.
 - Direct fixes are batched; at most one guess about why the agent keeps missing, per round.
 - **Three strikes:** a row that failed in the last three runs is not patched again. The Teacher lists options (script it, change the check, change the job) and one goes to you.
 - It never touches the Mark Scheme, the known cases or the Marker.
-- Small add-only changes (a screen or less) may go live straight away with a note to you; anything that removes or loosens waits for your yes.
+- Small add-only changes (a screen or less, marked `ADD-ONLY` in the NOTE) may go live straight away with a note to you; anything that removes or loosens waits for your yes.
+- **Every mistake caught makes two things:** a good example of getting it right, added to `GOOD_EXAMPLES.md` (shown to the Student), and a new known case of the same kind of mistake, a different instance of it, for `KNOWN_CASES.md` (hidden, so the Marker is proven to catch it). One teaches, one tests.
+- **Your feedback goes straight back.** When you correct an output, it goes into the agent's `LESSONS.md` the same turn as a `CORRECTION` line, and the Teacher turns it into a change in a file the agent reads (often a good example, not a new rule). The line then ends `FED: <file> "<the words now in that file>"` (or `FED: none, <why there's nothing to learn>`). Pre-flight fails until it does, so no correction stays only in chat.
+- **Once you've answered, it's done.** When you say yes or no to a suggestion, your words go in its NOTE as `OWNER SAID: "<your words>" <date>` and the session acts on it that day: `tools/apply_candidate.py` puts a yes live, a no moves to `versions/candidates/rejected/`. Pre-flight fails while an answered suggestion is still waiting, so you are never asked the same thing twice.
+- **A second opinion before you see a suggestion.** Before any list that recommends changing the brief, Mark Scheme, Marker, Teacher or launch reaches you, a fresh Marker checks it: `method/RECOMMENDATION_CHECK.md`.
 
 ## Every run
 1. Gate: `python3 tools/kit_check.py gate agents/<agent>`. No GATE OK, no run.
@@ -90,8 +94,28 @@ The Student never reads KNOWN_CASES, VERIFIER or COACH.
 5. Log tokens and minutes from the run; the Student adds one line to LESSONS.
 6. You see the output, its FAILS line and the Teacher's suggestion, with any questions as one numbered list.
 
+## Size the run to the change
+A small change (a few lines, one short section, a fix to lines that clash) gets the small path: the Student fixes just those lines and ONE Marker checks them. No full run, no second Marker. The full loop is for new outputs and rewrites. If in doubt, go small first and only go big if the Marker finds something the small path can't fix. Running the whole loop on a three-line fix wastes your time and your usage allowance.
+
+A failed output is the same: the Student fixes the lines that failed, never rewrites the whole thing.
+
+## Changing an agent: every level, every time
+A change isn't done until each level has been looked at and either changed or ruled out with a reason. Otherwise a change lands in the brief and the Marker never checks it, or the Mark Scheme gains a row the Student was never told about.
+1. **Brief** (`GENERATOR.md`): the job, what it reads, the steps.
+2. **Mark Scheme** (`ANSWER_KEY.md`, and `VERIFIER.md` if how it checks changes): a row the new behaviour is marked against.
+3. **Known cases** (`KNOWN_CASES.md`): a case the change must catch (the real mistake that prompted it), proven on the Marker.
+4. **Research** (`RESEARCH.md`): a new area of work needs its own examples of people doing it well.
+5. **Launch** (`LAUNCH.md`): when what it reads or reports changes.
+
+The change's line in `CHANGES.md` ends with `levels: brief changed; mark scheme n/a: <why>; known cases ...; research ...; launch ...`. Each level says `changed` or `n/a:` with a reason of three words or more. Pre-flight fails a line without it.
+
+## When your answer changes a rule
+The old line dies the same turn. When something you say changes a live rule anywhere (a brief, the Mark Scheme, a Teacher file, `CLAUDE.md`, a script), the session marks the old line in that file `SUPERSEDED <date> (<your words>): <what holds now>` in the same reply, before anything else. Then it adds a row with `tools/decision_wiring.py add`, saying what that file must no longer say. The close runs `decision_wiring.py check`, so an answer that never reached the file an agent reads gets caught the same day, not weeks later when the agent asks you again.
+
 ## Measures, not targets
 Give every agent something it can count (run time, fails per run, how often you correct it). Treat them as tripwires and trends to lower over time with quality held, never as targets to hit.
 
 ## Levels
 1 you change the brief yourself · **2 the agent suggests, you approve (the default)** · 3 the loop changes some things itself, only where pass/fail is exact (counts, links, prices), never for anything written in your name.
+
+Watch what you keep saying yes to. When you have approved the same kind of change several times in a row with no edits (say five), suggest that kind moves to "just happens, you're told after". You decide; a single no puts it back.

@@ -59,11 +59,16 @@ READY_QUEUE.md          approved jobs in doing order
 answers/                everything you've said, word for word, so nothing gets asked twice
 method/METHOD.md        the method: words, set-up stages, the 7-part brief, the Mark Scheme, Marker, Teacher
 method/RECOMMENDED.md   people worth studying, by job, offered when it's time to research
+method/RECOMMENDATION_CHECK.md  a fresh second opinion on any suggestion before you see it
 voice/VOICE.md          how you talk, for any agent that writes in your name (built by the /voice grill)
 voice/STARTER_NEVER.md  an optional starter never-say list of generic AI tells
 agents/_example/        one agent, every file, ready to fill in
 tools/kit_check.py      pre-flight and gate: an agent won't run on files nobody checked
 tools/brief_delta.py    makes the Teacher change the brief by small edits, never a rewrite
+tools/apply_candidate.py  puts an approved Teacher suggestion live in one step, keeping the old brief
+tools/decision_wiring.py  checks that an answer which changed a rule really reached the file (answers/DECISIONS.csv)
+tools/report_cap.py     counts a report's words against the cap in its brief
+tools/queue_check.py    names any agreed job that has sat in the queue for more than 3 days
 .claude/skills/         /start, /close, /agent and /voice
 ```
 
@@ -71,7 +76,9 @@ tools/brief_delta.py    makes the Teacher change the brief by small edits, never
 - **One agent, one kind of output.** The moment it does two jobs, the Marker can't tell what good looks like.
 - **The Marker never sees the Student's notes** and never edits anything. Fresh eyes every time.
 - **Rules you can count become scripts.** Claude forgets rules you tell it; a script checks the same way every time and costs nothing. Fetching, counting and link-checking are scripts too. Scripts gather, AI judges.
-- **Show it good examples.** Up to 10 outputs you liked, each with why. "More like this" teaches faster than rules.
+- **Show it good examples.** Outputs you liked, each with why. "More like this" teaches faster than rules. Add, never swap one out.
+- **Your feedback goes straight back.** Every correction lands in a file the agent reads, and a script checks it did.
+- **Size the run to the change.** A three-line fix gets one quick check, not the whole loop.
 - **Small edits only.** Rewritten briefs quietly lose detail; the Teacher edits, and `brief_delta.py` refuses a silent loss.
 - **Measures are tripwires, not targets.** Count fails per run and how often you correct it, and watch them fall.
 
