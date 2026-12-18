@@ -1,3 +1,4 @@
 # copywriter: changes (one line each, newest last)
 Dates as YYYY-MM-DD. Every level says `changed` or `n/a:` with a reason; pre-flight fails a line without it.
 - 2026-12-18 · all files · ready-made copywriter shipped in the kit: brief, Mark Scheme (W rows from the author's copy agent, L rows from research), Marker with plain CAUGHT lines, one-fix-round launch, six known cases · kit author · levels: brief changed; mark scheme changed; known cases changed; research changed; launch changed
+- 2026-12-18 · ANSWER_KEY.md · W11 widened to pass a story opening (the known good post failed it in the first Marker proof); W14 names the cap script so the Marker can run it · kit author, from the proof · levels: brief n/a: brief already asks for a story-style hook; mark scheme changed; known cases n/a: expectations unchanged, re-proved; research n/a: no new reading needed; launch n/a: no step changes

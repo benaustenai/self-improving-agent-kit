@@ -93,7 +93,7 @@ agents/_manager/, _efficiency/, _strategy/  ready-made agents that watch the oth
 tools/template_rollout.py  every agent has every line of the template; change one, change them all
 tools/system_snapshot.py   every health check's output in one saved file: the material for the manager, efficiency and strategy agents
 extras/review-board/    optional: a phone-friendly page of cards for every decision waiting on you (needs artifacts that keep data)
-.claude/skills/         /start, /close, /agent and /voice
+.claude/skills/         /start, /close, /agent, /voice (and /voice quick) and /write
 ```
 
 ## The rules that make it work

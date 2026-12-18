@@ -7,7 +7,7 @@ Every Claude session on this project reads this file before doing anything. Keep
 ## Routing: when doing X, read Y first
 | when | read first |
 |---|---|
-| first time, or no agent in `agents/` but the `_` starters | `START_HERE.md`, step by step |
+| first time, or no agent in `agents/` but the `_` starters and the ready-made `copywriter` | `START_HERE.md`, step by step |
 | "start" or "do the start" | `.claude/skills/start/SKILL.md` |
 | "close" or "do the close" | `.claude/skills/close/SKILL.md` |
 | session start | `WHERE_WE_LEFT_OFF.md` lines 1-20, then `READY_QUEUE.md` |
@@ -16,6 +16,7 @@ Every Claude session on this project reads this file before doing anything. Keep
 | before asking the owner anything | `python3 tools/record.py find "<the question>"`: if they've answered, use it and say where; a list of questions passes `python3 tools/record.py ask <file>` first |
 | the owner talks through something as it happens (a meeting, a job, a test) | `python3 tools/note.py <topic> "<their words>"` BEFORE replying, word for word |
 | before anything risky (a bulk rename, a move, a clean-up, an agent rewriting many files) | `python3 tools/backup.py save <paths>`; count the files on disk before and after |
+| a short piece in the owner's voice (a post, an email, a product description), or `/write` | `.claude/skills/write/SKILL.md` (the ready-made copywriter in `agents/copywriter/`) |
 | before any agent first writes in a voice (the owner's or their business's) | `/voice` (the voice grill) fills `voice/VOICE.md`; a humanizer alone won't make it sound like them |
 | checking a draft written in that voice | `python3 tools/never_say.py check <draft>` |
 | setting an agent to run on a schedule, or anything about scheduled runs, tiers or promises | `method/RUNNING.md` |
