@@ -19,18 +19,19 @@ A humanizer takes the AI out of a draft. It can't put you in, because it doesn't
 
 ## Quick start: `/voice quick` (about 10 minutes, for the ready-made copywriter)
 For someone who wants `/write` working today. It builds a first voice file from what they've already written; the full grill below deepens it whenever they like, and never starts from scratch.
+0. **Check Claude can run the kit's scripts**: run `python3 --version`. If that can't run here, say so in one line and suggest Claude Code (the main README, "First: where are you using Claude?"), before they spend time on samples.
 1. **Ask for 3-5 things they wrote themselves and were happy with**: posts, emails, a bio, a talk transcript. Pasted in, written without AI help. Save them word for word to `answers/A_<date>.md`.
-2. **Read the samples, then fill from them only**: Rhythm (sentence length, paragraph shape, how they open and how they end), How I talk (phrases they repeat), and the `- use:` line. Every line quotes the sample it came from and ends `(from your samples, <date>)`. Nothing the samples don't show.
+2. **Read the samples, then fill from them only**: Rhythm (sentence length, paragraph shape, how they open and how they end), How I talk (phrases they repeat), and the `- use:` line. Every line quotes the sample it came from and ends `(from your samples, <date>)`. Nothing the samples don't show. Paste one or two of the samples into "Two or three things I've written" too, with `why: [not said yet]` unless they say why.
 3. **Ask five quick questions in one numbered list**, answered in one go, by voice if they can:
    1. Who's the one person you're writing for? Their job, and what's on their mind this week.
    2. What's one thing you'd never claim, or where you'd say "I don't know"?
    3. When something goes better than expected, what actually comes out of your mouth? And when it goes badly?
    4. A word or line you've deleted from an AI draft, or hate seeing in other people's posts?
    5. Do you swear, and how dry does your humour get? The line you'd actually say.
-   Their answers go in word for word, dated, in the matching sections. Push back once on a thin answer ("casual" isn't enough: what's the line?).
-4. **Never-say list**: offer `voice/STARTER_NEVER.md`. On a yes, copy its words onto the `- never:` line (minus any they actually say) and its moves onto `- never (move):` lines; add their answer to question 4.
+   Their answers go in word for word, ending `(<date>)` (a sample line says `from your samples`; an answer doesn't), here: 1 → Who I write for; 2 → Where I stand; 3 → How I talk and How I react; 4 → the `- never:` line; 5 → The dials. Where it changes stays `[not said yet]` until the full grill. Push back once on a thin answer ("casual" isn't enough: what's the line?).
+4. **Never-say list**: show them the words in `voice/STARTER_NEVER.md` and ask which they actually use in their own work (a marketer may well say "insights" or "landscape"). Copy the rest onto the `- never:` line and its moves onto `- never (move):` lines; add their answer to question 4.
 5. **Write `voice/VOICE.md`**: every section either filled or marked `[not said yet]`, never left with `<...>` (the copywriter's pre-flight refuses a voice file with gaps in angle brackets).
-6. **Test it**: one short paragraph on a topic they pick, from VOICE.md only. They mark anything that isn't them; each mark goes in as their words. One round is enough for a quick start; say the full grill (`/voice`) makes it sharper.
+6. **Test it**: one short paragraph on a topic they pick, from VOICE.md only. (This test paragraph is the one piece of writing done straight in the chat; real pieces always go through `/write` and its Marker.) They mark anything that isn't them; each mark goes in as their words. One round is enough for a quick start; say the full grill (`/voice`) makes it sharper. Then run step 7 again after any change to VOICE.md.
 7. **Switch the copywriter on**: `python3 tools/kit_check.py check agents/copywriter`. It should PASS; if not, say what it says in plain words.
 
 ## The full grill: the sections (in this order)

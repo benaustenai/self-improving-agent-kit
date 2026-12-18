@@ -58,7 +58,7 @@ def checks(d):
         vp = os.path.normpath(os.path.join(d, '..', '..', 'voice', 'VOICE.md'))
         v = open(vp, encoding='utf-8').read() if os.path.isfile(vp) else None
         unfilled = v is not None and bool(PLACEHOLDER.search(v))
-        row('voice file live', v is not None and not DRAFT.search(v) and not unfilled, 'voice/VOICE.md missing' if v is None else ('voice/VOICE.md still DRAFT: run the voice interview' if DRAFT.search(v) else ('voice/VOICE.md still has <...> gaps: run /voice' if unfilled else 'voice/VOICE.md is live')))
+        row('voice file live', v is not None and not DRAFT.search(v) and not unfilled, 'voice/VOICE.md missing' if v is None else ('voice/VOICE.md still DRAFT: run /voice quick (or the full /voice grill)' if DRAFT.search(v) else ('voice/VOICE.md still has <...> gaps: run /voice quick (or the full /voice grill)' if unfilled else 'voice/VOICE.md is live')))
     left = sorted({m for f in CONTENT for m in PLACEHOLDER.findall(read(d, f) or '')})
     row('no placeholders left', not left, f'unfilled: {left[:6]}' if left else 'every <...> filled')
     return out
@@ -128,6 +128,9 @@ def digest(d):
         for f in sorted(fs):
             if f.endswith('.md') and not (r == d and f == 'LESSONS.md'):   # the Student adds a lesson every run; that alone mustn't close the gate
                 p = os.path.join(r, f); h[os.path.relpath(p, d)] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+    if 'Read voice/VOICE.md first' in (read(d, 'GENERATOR.md') or ''):   # a writing agent: an edit to the shared voice file closes its gate too
+        vp = os.path.normpath(os.path.join(d, '..', '..', 'voice', 'VOICE.md'))
+        if os.path.isfile(vp): h['voice/VOICE.md'] = hashlib.sha256(open(vp, 'rb').read()).hexdigest()
     return h
 
 

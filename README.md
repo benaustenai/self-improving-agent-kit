@@ -2,8 +2,8 @@
 
 An agent that gets better every time it gets something wrong. You don't need to be technical, and you don't need to know what CLAUDE.md or skills are: it walks you through it.
 
-## Just want a copywriter? (about 10 minutes)
-The kit comes with one agent ready to use: a copywriter for short writing in your own voice (LinkedIn posts, emails, product descriptions), checked by a separate Marker before you see it. Do steps 1-3 of "First time" below, then type `/voice quick` and `/write`. How it works and what it catches: [agents/copywriter/README.md](agents/copywriter/README.md). To build your own agent for another job, carry on with step 4.
+## Just want a copywriter?
+The kit comes with one agent ready to use: a copywriter for short writing in your own voice (LinkedIn posts, emails, product descriptions), checked by a separate Marker before you see it. Do steps 1-3 of "First time" below, then type `/voice quick` and `/write` (no such commands? type `Read .claude/skills/voice/SKILL.md and do the Quick start`, then `Read .claude/skills/write/SKILL.md and do it`). The first time takes about half an hour: 20 minutes or so of yours, the rest Claude writing and checking. How it works and what it catches: [agents/copywriter/README.md](agents/copywriter/README.md). To build your own agent for another job, carry on with step 4.
 
 ## First: where are you using Claude?
 - **The Claude desktop app** (recommended) or **Claude Code**: carry on below. Whichever you use, Claude needs two things: your folder attached, so it can read and write files there, and the power to run commands in it (the kit's checks are small Python scripts). Claude Code can do both. In the desktop app, use the mode where you can attach a folder (a paperclip or "add folder" option in the chat box); a plain chat with no folder can't save anything. If Claude says it can't run commands there, use Claude Code instead.

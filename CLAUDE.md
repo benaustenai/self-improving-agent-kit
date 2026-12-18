@@ -7,7 +7,7 @@ Every Claude session on this project reads this file before doing anything. Keep
 ## Routing: when doing X, read Y first
 | when | read first |
 |---|---|
-| first time, or no agent in `agents/` but the `_` starters and the ready-made `copywriter` | `START_HERE.md`, step by step |
+| first time, or no agent in `agents/` but the `_` starters and the ready-made `copywriter` (if the owner asked for `/voice quick` or `/write`, do that instead and skip START_HERE) | `START_HERE.md`, step by step |
 | "start" or "do the start" | `.claude/skills/start/SKILL.md` |
 | "close" or "do the close" | `.claude/skills/close/SKILL.md` |
 | session start | `WHERE_WE_LEFT_OFF.md` lines 1-20, then `READY_QUEUE.md` |
