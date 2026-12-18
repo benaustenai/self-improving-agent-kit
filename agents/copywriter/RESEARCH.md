@@ -1,0 +1,10 @@
+# copywriter: research (stage 2). People doing this job well, and their actual work
+Read 2026-12-18 by a research subagent; full notes in the author's files. Refresh every 3 months, and whenever the owner names writers they rate (their picks beat ours).
+
+1. Nine B2B leaders' LinkedIn posts, full text, reproduced at https://www.understoryagency.com/b2b-thought-leaders/sales-and-marketing-software (LinkedIn itself blocks reading) · read 2026-12-18 · what we can check: all nine open on a statement or a moment under way, none on a formula hook; no links in the body; hashtags in 1, emoji in 2; one story or view then one takeaway; none ends on an engagement question. Limit: an agency's pick of executives, one post each, line breaks lost, so it shows real posts, not proven best-in-class ones.
+2. A LinkedIn post checklist, https://mattgiaro.com/?p=16236 · read 2026-12-18 · hook in the first two lines, one idea a post, short paragraphs, one specific example. Secondary (an article, not posts).
+3. Four open-source writing skills, to see what they miss: https://github.com/hardikpandya/stop-slop (banned phrases and shapes, self-scored), https://github.com/jpeggdev/humanize-writing (eight rewrite passes), https://github.com/woerndl/unsloppify (phrase scanner plus model judgement), https://github.com/yaralahruthik/skills (Copywriter's Handbook as four skills) · read 2026-12-18 · what they all miss, and this agent adds: a separate Marker (none has one: the writer grades itself or nothing does), lines traced to what the owner actually said, and corrections that become permanent checks.
+4. A Reddit thread on the last of those (r/claudeskills, 2026-12-17): commenters said the launch post itself read as AI; the author agreed one-shot output is "meh on 90%". The lesson taken: the owner's own words go in first, and a draft is checked before anyone sees it.
+
+## Candidate Mark Scheme rows
+- L01-L05 are in ANSWER_KEY.md (layer 2). Not taken: a 120-400 word length band (the owner sets the cap), a sentence-length limit (the voice file decides), and "every post admits a cost or doubt" (only two of nine posts do it).

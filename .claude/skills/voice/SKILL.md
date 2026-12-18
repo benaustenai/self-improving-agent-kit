@@ -1,6 +1,6 @@
 ---
 name: voice
-description: Build or update your tone of voice file by being grilled on how you talk. Use when the owner says /voice, "grill me on my voice", or before any agent first writes in their voice or their business's.
+description: Build or update your tone of voice file, quickly from things you have already written (/voice quick, about 10 minutes) or fully by being grilled on how you talk. Use when the owner says /voice, "grill me on my voice", or before any agent first writes in their voice or their business's.
 ---
 # Voice grill: build your tone of voice file
 A humanizer takes the AI out of a draft. It can't put you in, because it doesn't know how you talk. This grill writes `voice/VOICE.md`, the file every agent reads before it writes in your name. A business voice (a shop, a brand) is a voice file too: the same grill, asked about how the business talks to its customers. It's modelled on the voice guide the author built for his own business, and was tested on the author himself before it went in the kit.
@@ -17,7 +17,23 @@ A humanizer takes the AI out of a draft. It can't put you in, because it doesn't
 - **"Not decided yet" is a fine answer.** Mark it `[not said yet]` and move on.
 - **Never invent their voice.** Anything they didn't say stays a gap.
 
-## The sections (in this order)
+## Quick start: `/voice quick` (about 10 minutes, for the ready-made copywriter)
+For someone who wants `/write` working today. It builds a first voice file from what they've already written; the full grill below deepens it whenever they like, and never starts from scratch.
+1. **Ask for 3-5 things they wrote themselves and were happy with**: posts, emails, a bio, a talk transcript. Pasted in, written without AI help. Save them word for word to `answers/A_<date>.md`.
+2. **Read the samples, then fill from them only**: Rhythm (sentence length, paragraph shape, how they open and how they end), How I talk (phrases they repeat), and the `- use:` line. Every line quotes the sample it came from and ends `(from your samples, <date>)`. Nothing the samples don't show.
+3. **Ask five quick questions in one numbered list**, answered in one go, by voice if they can:
+   1. Who's the one person you're writing for? Their job, and what's on their mind this week.
+   2. What's one thing you'd never claim, or where you'd say "I don't know"?
+   3. When something goes better than expected, what actually comes out of your mouth? And when it goes badly?
+   4. A word or line you've deleted from an AI draft, or hate seeing in other people's posts?
+   5. Do you swear, and how dry does your humour get? The line you'd actually say.
+   Their answers go in word for word, dated, in the matching sections. Push back once on a thin answer ("casual" isn't enough: what's the line?).
+4. **Never-say list**: offer `voice/STARTER_NEVER.md`. On a yes, copy its words onto the `- never:` line (minus any they actually say) and its moves onto `- never (move):` lines; add their answer to question 4.
+5. **Write `voice/VOICE.md`**: every section either filled or marked `[not said yet]`, never left with `<...>` (the copywriter's pre-flight refuses a voice file with gaps in angle brackets).
+6. **Test it**: one short paragraph on a topic they pick, from VOICE.md only. They mark anything that isn't them; each mark goes in as their words. One round is enough for a quick start; say the full grill (`/voice`) makes it sharper.
+7. **Switch the copywriter on**: `python3 tools/kit_check.py check agents/copywriter`. It should PASS; if not, say what it says in plain words.
+
+## The full grill: the sections (in this order)
 1. **Who you write for.** Ask for the ONE reader you write for (role, situation, what's on their mind this week), then separately who else is welcome. Don't let the second blur the first. Ask what makes that reader stop reading.
 2. **Where you stand.** When are you confident, and when do you say you don't know? Do you lean sceptical or enthusiastic? If you write about your field: what excites you, what's overhyped, one time you changed your mind out loud. For a business voice: what you promise customers, what you never claim, how you talk about other shops.
 3. **The dials.** Formal ↔ casual, careful ↔ blunt, short ↔ long, technical ↔ plain, serious ↔ dry humour. Not a position on a scale: the line they'd actually say. Do they swear? How do they say something isn't good without knocking anyone?

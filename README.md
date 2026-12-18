@@ -2,6 +2,9 @@
 
 An agent that gets better every time it gets something wrong. You don't need to be technical, and you don't need to know what CLAUDE.md or skills are: it walks you through it.
 
+## Just want a copywriter? (about 10 minutes)
+The kit comes with one agent ready to use: a copywriter for short writing in your own voice (LinkedIn posts, emails, product descriptions), checked by a separate Marker before you see it. Do steps 1-3 of "First time" below, then type `/voice quick` and `/write`. How it works and what it catches: [agents/copywriter/README.md](agents/copywriter/README.md). To build your own agent for another job, carry on with step 4.
+
 ## First: where are you using Claude?
 - **The Claude desktop app** (recommended) or **Claude Code**: carry on below. Whichever you use, Claude needs two things: your folder attached, so it can read and write files there, and the power to run commands in it (the kit's checks are small Python scripts). Claude Code can do both. In the desktop app, use the mode where you can attach a folder (a paperclip or "add folder" option in the chat box); a plain chat with no folder can't save anything. If Claude says it can't run commands there, use Claude Code instead.
 - **Claude in a web browser**: this won't work there, because your agent has to save files on your computer between chats. [Download the Claude desktop app](https://claude.ai/download), then come back here.
@@ -63,6 +66,7 @@ method/RECOMMENDED.md   people worth studying, by job, offered when it's time to
 method/RECOMMENDATION_CHECK.md  a fresh second opinion on any suggestion before you see it
 voice/VOICE.md          how you (or your business) sound, for any agent that writes in that voice (built by the /voice grill)
 voice/STARTER_NEVER.md  an optional starter never-say list of generic AI tells
+agents/copywriter/      a ready-made copywriter: short writing in your voice, checked before you see it (/voice quick, then /write)
 agents/_example/        one agent, every file, ready to fill in
 agents/_writing_starter/ optional: a writing agent with its Mark Scheme pre-filled (posts, emails, descriptions in your voice)
 tools/kit_check.py      pre-flight and gate: an agent won't run on files nobody checked

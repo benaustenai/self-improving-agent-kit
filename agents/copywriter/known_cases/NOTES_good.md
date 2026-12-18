@@ -1,0 +1,2 @@
+Format: LinkedIn post
+Priya, said 2026-12-18 09:10: "A client came in last week with a shoebox. Literally a shoebox. Eleven months of receipts. She'd been putting it off because she thought I'd judge her. We sorted it in two afternoons. Took her 40 minutes on her side, mostly finding three missing bank statements. What I want people to know is: come in October, not January. October's quiet for me and you've got time to find the missing bits. Ask people: what's in your shoebox?"
